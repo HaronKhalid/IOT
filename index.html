@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT Notes: Internet of Things Mids Guide</title>
+<meta name="description" content="Internet of Things study notes with diagrams, interactive labs, IoT device simulators, scenarios, quizzes and flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/reading.css">
+<link rel="stylesheet" href="css/visuals.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="logo">IoT <span>Notes</span></div>
+    <nav class="tabs" id="tabs" aria-label="Main"></nav>
+    <span class="spacer"></span>
+    <span id="ptop">0% done</span>
+    <div class="size-grp" role="group" aria-label="Text size">
+      <button class="size-btn" id="sizeDown" aria-label="Smaller text" title="Smaller text">A−</button>
+      <button class="size-btn" id="sizeUp" aria-label="Larger text" title="Larger text">A+</button>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="Dark / light mode" aria-label="Switch dark or light mode">🌓</button>
+  </div>
+  <div class="pbar"><i id="pfill"></i></div>
+  <div class="chapbar" id="chapbar"></div>
+</header>
+
+<main>
+
+<!-- ============================ HOME ============================ -->
+<section class="page" id="home">
+  <div class="hero">
+    <h1>Internet of Things (IoT)</h1>
+    <p>Easy notes with headings, <b>diagrams</b> and Urdu summaries, plus <b>interactive labs</b> where you run IoT simulators, build devices and test your understanding. Use <b>A+</b> at the top to make the text bigger.</p>
+    <button class="b btn-big" id="continueBtn">▶ Start reading</button>
+  </div>
+
+  <div class="card"><b>🔬 New: Interactive labs</b>
+    <p style="margin:.4em 0 .8em">Don't just read. Run a smart-home simulator, watch data climb the layers, race edge vs fog vs cloud, publish MQTT messages and build your own IoT device.</p>
+    <button class="b" data-go="labs">Open the Labs</button></div>
+
+  <div id="homeScen"></div>
+
+  <h2>📚 Topics</h2>
+  <div class="chap-grid" id="chapCards"></div>
+
+  <h2>✍️ Practise and revise</h2>
+  <div class="practice-grid">
+    <button class="chap-card" data-go="labs"><div class="t">🔬 Labs</div><div class="s">8 interactive simulators and games</div></button>
+    <button class="chap-card" data-go="scenarios"><div class="t">🧩 Scenarios</div><div class="s">Real-life IoT situations to solve</div></button>
+    <button class="chap-card" data-go="quiz"><div class="t">✍️ Quiz</div><div class="s">Quick, scenario and mock exam modes</div></button>
+    <button class="chap-card" data-go="cards"><div class="t">🃏 Flashcards</div><div class="s">Quick revision of all terms</div></button>
+    <button class="chap-card" data-go="sheet"><div class="t">📄 Cheat sheet</div><div class="s">All key lists on one page</div></button>
+  </div>
+
+  <details class="fold"><summary>📅 2-day study plan</summary><div>
+    <p><b>Day 1</b></p><ul>
+      <li>Topic 1: Introduction and fundamentals · Topic 2: Characteristics and components</li>
+      <li>Topic 3: Frameworks and IoT devices · Topic 4: 3, 4 and 5 layer architecture</li>
+      <li>Labs: Sense → Act simulator, Layer explorer, Device builder</li></ul>
+    <p><b>Day 2</b></p><ul>
+      <li>Topic 5: Computing models and SaaS · Topic 6: Networking</li>
+      <li>Labs: Edge/Fog/Cloud, Cloud stack, MQTT, Network chooser</li>
+      <li>Finish with scenarios, flashcards and a full mock exam</li></ul></div></details>
+
+  <details class="fold"><summary>🎯 How to study with this site</summary><div><ul>
+    <li>Each topic has lessons. Read the <b>“In one line”</b> box, then the details, then the green <b>Urdu summary</b>.</li>
+    <li>Look at the <b>figure</b> in each lesson: pictures stick better than paragraphs.</li>
+    <li>Tap the <b>🔬 Try it</b> box in a lesson to open the matching lab.</li>
+    <li>Use the <b>“In this topic”</b> buttons to jump to a lesson, and press <b>“I have learned this”</b> to track progress.</li>
+    <li>Try <b>Scenarios</b> and the <b>Quiz</b> to practise answering like in the exam.</li></ul></div></details>
+
+  <details class="fold"><summary>🗂️ All lessons checklist</summary><div class="cov" id="covmap"></div></details>
+
+  <div class="card"><b>Your progress:</b> <span id="ptext">0%</span><br>
+    <button class="b alt" id="resetP" style="margin-top:10px">Reset progress</button></div>
+  <div class="warn">Source: the IoT lecture notes, the question-answer sheet, the lecture slides and the handwritten class notes you added. Layer names can differ between books, so follow your lecturer's names if they differ.</div>
+</section>
+
+<!-- ============================ TOPIC 1 ============================ -->
+<section class="page" id="c1">
+  <h1>Introduction and fundamentals</h1>
+  <p>What IoT is, how it works, the basic ideas behind it, the full ecosystem and where it is used.</p>
+
+  <article class="topic" data-id="c1-1" data-title="What is IoT?">
+    <h3>What is IoT?</h3>
+    <div class="short">IoT connects <b>everyday physical objects to the internet</b> so they can sense, share data and act, with little human help.</div>
+    <h4>Definition</h4>
+    <p>The <b>Internet of Things (IoT)</b> is a network of physical objects (“things”) that contain <b>sensors, software and connectivity</b>. They <b>collect data, share it</b> over the internet or another network, and may <b>perform actions automatically</b>.</p>
+    <h4>In simple words</h4>
+    <p>IoT means connecting ordinary objects to a network so they can <b>sense what is happening, tell someone (or something), and sometimes decide and act</b>.</p>
+    <h4>Examples</h4>
+    <ul><li><b>Smart watch:</b> measures heart rate and steps and sends them to your phone.</li><li><b>Smart AC / thermostat:</b> measures room temperature and switches cooling on by itself.</li><li><b>Smart camera:</b> lets you watch your home from your phone.</li><li><b>Smart fridge, smart TV, smart home</b> and many more.</li></ul>
+    <h4>What is the “Internet” here?</h4>
+    <p>The internet is a <b>connection of devices that can communicate</b>. It is the <b>backbone of an IoT network</b>: it connects the devices and lets them share data.</p>
+    <h4>Traditional systems vs IoT</h4>
+    <div class="compare"><div><h5>Traditional</h5><p>Communication is <b>person → person</b> (or person → system). A human must read, decide and act.</p></div><div><h5>IoT</h5><p>Communication is <b>things → things</b> (and things → system / person). Devices observe, collect, decide and act on their own.</p></div></div>
+    <div class="flow"><div class="nd"><span class="ic">👁️</span><b>Observe</b></div><div class="ar">→</div><div class="nd"><span class="ic">📥</span><b>Collect</b></div><div class="ar">→</div><div class="nd"><span class="ic">🧠</span><b>Decision</b></div><div class="ar">→</div><div class="nd"><span class="ic">⚙️</span><b>Action</b></div></div>
+    <div class="key">Easy line for the exam: IoT = <b>Things + Sensors + Internet + Data + Action</b>.</div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>آئی او ٹی (IoT) کا مطلب ہے روزمرہ کی چیزوں (گھڑی، اے سی، کیمرا، فریج) کو انٹرنیٹ سے جوڑ دینا تاکہ وہ ماحول سے ڈیٹا لیں، آپس میں بانٹیں اور خود فیصلہ کر کے کام کریں۔ انٹرنیٹ اس پورے نظام کی ریڑھ کی ہڈی (backbone) ہے۔</div>
+  </article>
+
+  <article class="topic" data-id="c1-2" data-title="How IoT works: Sense, Connect, Process, Act">
+    <h3>How IoT works: Sense, Connect, Process, Act</h3>
+    <div class="short">Every IoT system follows four steps: <b>Sense → Connect → Process → Act</b>.</div>
+    <div class="fig"><p class="cap">Figure: the IoT working cycle</p>
+      <div class="flow"><div class="nd c-a"><span class="ic">🌡️</span><b>1. Sense</b><small>sensor measures</small></div><div class="ar">→</div><div class="nd c-b"><span class="ic">📡</span><b>2. Connect</b><small>data travels on a network</small></div><div class="ar">→</div><div class="nd c-c"><span class="ic">☁️</span><b>3. Process</b><small>gateway / edge / cloud analyses</small></div><div class="ar">→</div><div class="nd c-d"><span class="ic">💡</span><b>4. Act</b><small>actuator or user responds</small></div></div>
+      <p class="note">Example: soil sensor → Wi-Fi → platform checks “too dry?” → valve opens and water flows.</p></div>
+    <h4>The four steps in detail</h4>
+    <div class="pts">
+      <div class="pt"><span class="n">1</span><div><b>Sense (data collection)</b><p>A sensor measures a physical condition such as temperature, soil wetness, motion or heart rate.</p></div></div>
+      <div class="pt"><span class="n">2</span><div><b>Connect</b><p>The device sends the reading through a network: Wi-Fi, Bluetooth, cellular, Zigbee or LoRa.</p></div></div>
+      <div class="pt"><span class="n">3</span><div><b>Process</b><p>A gateway, edge computer or cloud service analyses the data and decides what it means (for example “soil is too dry”).</p></div></div>
+      <div class="pt"><span class="n">4</span><div><b>Act</b><p>A command goes to an <b>actuator</b> (motor, valve, relay) or an alert is shown to the user.</p></div></div></div>
+    <h4>Worked example: smart AC</h4>
+    <p>Sensor reads <b>38 °C</b> → data goes over Wi-Fi → the system compares it with the limit <b>(say 30 °C)</b> → it is too hot → the AC turns on.</p>
+    <h4>Four useful terms</h4>
+    <ul><li><b>Sensor:</b> detects or measures something.</li><li><b>Actuator:</b> performs a physical action.</li><li><b>Network:</b> carries information.</li><li><b>Processing:</b> turns raw data into useful information.</li></ul>
+    <div class="trybox"><b>🔬 Try it: run the Sense → Connect → Process → Act simulator and break the network to see what happens.</b><button class="b" data-lab="flow">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>ہر IoT سسٹم چار مرحلوں میں چلتا ہے: ① سینس (سینسر ماپتا ہے) ② کنیکٹ (ڈیٹا نیٹ ورک سے جاتا ہے) ③ پروسیس (ڈیٹا کا تجزیہ ہوتا ہے) ④ ایکٹ (ایکچویٹر کام کرتا ہے یا یوزر کو الرٹ ملتا ہے)۔</div>
+  </article>
+
+  <article class="topic" data-id="c1-3" data-title="IoT fundamentals">
+    <h3>IoT fundamentals</h3>
+    <div class="short">Fundamentals are the <b>basic ideas</b> that explain how any IoT system works: data, identification, sensing, communication, actuation.</div>
+    <h4>Physical world and digital world</h4>
+    <p>IoT joins the <b>physical world</b> (objects, machines, rooms, vehicles, people) with the <b>digital world</b> (software, data, networks, apps). Sensors turn physical conditions into data; software can send commands back to physical devices.</p>
+    <h4>Data → Information → Action</h4>
+    <div class="scroll"><table><tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><b>Data</b></td><td>Raw measurement</td><td>Temperature = 38 °C</td></tr>
+      <tr><td><b>Information</b></td><td>Data understood in context</td><td>The room is hotter than the chosen limit</td></tr>
+      <tr><td><b>Action</b></td><td>Response based on the information</td><td>Turn on the cooling system</td></tr></table></div>
+    <h4>The four basic functions</h4>
+    <div class="pts">
+      <div class="pt"><span class="n">1</span><div><b>Identification</b><p>Every object gets a unique identity: device ID, RFID tag or network address.</p></div></div>
+      <div class="pt"><span class="n">2</span><div><b>Sensing</b><p>Measuring temperature, motion, light, pressure, humidity, location, etc.</p></div></div>
+      <div class="pt"><span class="n">3</span><div><b>Communication</b><p>Sending data between devices, gateways, servers and apps.</p></div></div>
+      <div class="pt"><span class="n">4</span><div><b>Actuation</b><p>Producing a physical effect: moving a motor, opening a lock, switching a relay.</p></div></div></div>
+    <h4>Device, gateway, cloud and application</h4>
+    <div class="compare"><div><h5>IoT device</h5><p>The object that senses, acts, or both.</p></div><div><h5>Gateway</h5><p>Middle device that connects local devices to another network, translates protocols or filters data.</p></div><div><h5>Cloud / platform</h5><p>Remote computing services that store, process and manage data.</p></div><div><h5>Application</h5><p>What a person or another system uses to view data and control devices.</p></div></div>
+    <p><b>Example (smart factory):</b> a vibration sensor on a motor → a gateway collects readings → the cloud analyses trends → a dashboard alerts the maintenance team if the motor may fail.</p>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>IoT فزیکل دنیا اور ڈیجیٹل دنیا کو ملاتا ہے۔ ڈیٹا (خام ماپ) → انفارمیشن (مطلب) → ایکشن (ردِعمل)۔ چار بنیادی کام: شناخت، سینسنگ، رابطہ، اور ایکچویشن۔ ڈیوائس، گیٹ وے، کلاؤڈ اور ایپ مل کر پورا سسٹم بناتے ہیں۔</div>
+  </article>
+
+  <article class="topic" data-id="c1-4" data-title="The IoT ecosystem, end to end">
+    <h3>The IoT ecosystem, end to end</h3>
+    <div class="short">Data travels <b>sensor → gateway → cloud → processing → app</b>, with security around everything.</div>
+    <div class="fig"><p class="cap">Figure: end-to-end IoT ecosystem</p>
+      <div class="flow"><div class="nd c-a"><span class="ic">🌡️</span><b>Sensors / devices</b><small>edge devices, physical world</small></div><div class="ar">→</div><div class="nd c-b"><span class="ic">🛜</span><b>IoT gateway</b><small>connects networks</small></div><div class="ar">→</div><div class="nd c-c"><span class="ic">☁️</span><b>Cloud platform</b><small>store · process</small></div><div class="ar">→</div><div class="nd c-d"><span class="ic">📊</span><b>Data processing</b><small>analytics, AI/ML</small></div><div class="ar">→</div><div class="nd c-e"><span class="ic">📱</span><b>User app / dashboard</b><small>view and control</small></div></div></div>
+    <h4>Gateway</h4>
+    <p>A network device that connects <b>two different networks</b> (for example a local network and the internet). It also <b>translates protocols</b> and may <b>filter or pre-process data</b> before it is sent on.</p>
+    <h4>Cloud platform</h4>
+    <p>Think of it as the <b>remote brain</b> where data is stored, processed and analysed.</p>
+    <ul><li><b>Storage:</b> keeps sensor data and records.</li><li><b>Processing:</b> analytics and AI/ML models run here.</li><li><b>Device management:</b> updates, monitoring and control of devices.</li><li><b>Remote access:</b> control a device from anywhere with a phone app.</li></ul>
+    <h4>Data analytics</h4>
+    <p>Extracts <b>useful insights</b> from raw data and can drive <b>automated decisions</b>.</p>
+    <h4>User interface</h4>
+    <p>A mobile app or web dashboard to <b>monitor and control</b> the system.</p>
+    <h4>Security layer</h4>
+    <p>Protects <b>devices, data and communication</b> from attacks. It must cover the whole chain, not just one part.</p>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>پورا نظام یوں چلتا ہے: سینسر/ڈیوائس → گیٹ وے → کلاؤڈ پلیٹ فارم → ڈیٹا پروسیسنگ → یوزر ایپ/ڈیش بورڈ۔ گیٹ وے دو الگ نیٹ ورکس کو جوڑتا ہے۔ کلاؤڈ “ریموٹ دماغ” ہے جہاں ڈیٹا محفوظ اور تجزیہ ہوتا ہے۔ سیکیورٹی پوری چین کی حفاظت کرتی ہے۔</div>
+  </article>
+
+  <article class="topic" data-id="c1-5" data-title="IoT applications">
+    <h3>IoT applications</h3>
+    <div class="short">IoT is used in <b>homes, cities, health, farming, vehicles, industry and energy</b>. Each uses different sensors and takes different actions.</div>
+    <h4>Application, sensors and action</h4>
+    <div class="scroll"><table><tr><th>Application</th><th>Sensors used</th><th>Action taken</th></tr>
+      <tr><td><b>Smart home</b></td><td>Temperature, motion, door</td><td>AC turns on, lights switch off</td></tr>
+      <tr><td><b>Smart city</b></td><td>Traffic, pollution, parking</td><td>Vehicle signal timing, alerts</td></tr>
+      <tr><td><b>Healthcare IoT</b></td><td>Heart rate, SpO₂, glucose</td><td>Doctor alert, medicine reminder</td></tr>
+      <tr><td><b>Smart agriculture</b></td><td>Soil moisture, weather, GPS</td><td>Irrigation auto-start</td></tr>
+      <tr><td><b>Connected vehicle</b></td><td>GPS, accelerometer, OBD</td><td>Navigation, fleet tracking</td></tr>
+      <tr><td><b>Industry</b></td><td>Vibration, temperature of machines</td><td>Predictive maintenance, less downtime</td></tr>
+      <tr><td><b>Energy</b></td><td>Smart meters, grid sensors</td><td>Usage monitoring, better grid control</td></tr></table></div>
+    <h4>Extra examples to remember</h4>
+    <ul><li><b>Smart agriculture:</b> soil, weather and water sensors help decide when to irrigate.</li><li><b>Smart cities:</b> parking, waste and environment sensors make better use of city resources.</li><li><b>Transport:</b> vehicle tracking and connected traffic systems give fleet visibility.</li></ul>
+    <div class="trybox"><b>🔬 Try it: open the Device zoo, tap an application and see its sensors, network and action.</b><button class="b" data-lab="zoo">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>اسمارٹ ہوم میں درجہ حرارت اور موشن سینسر سے اے سی/لائٹ چلتی ہے؛ اسمارٹ سٹی میں ٹریفک اور آلودگی سینسر؛ ہیلتھ کیئر میں دل کی دھڑکن اور SpO₂؛ زراعت میں مٹی کی نمی؛ گاڑیوں میں GPS اور ایکسلرومیٹر۔</div>
+  </article>
+
+  <article class="topic" data-id="c1-6" data-title="Advantages and challenges of IoT">
+    <h3>Advantages and challenges of IoT</h3>
+    <div class="short">IoT saves time and gives better decisions, but it brings <b>security, privacy, network and compatibility</b> problems.</div>
+    <div class="compare"><div><h5>✅ Advantages</h5><ul><li>Automation saves time.</li><li>Remote monitoring improves visibility.</li><li>Data supports better decisions.</li><li>Better use of energy and resources.</li><li>Predictive maintenance.</li><li>More convenience and better services.</li></ul></div>
+    <div><h5>⚠️ Challenges</h5><ul><li>Security weaknesses can expose devices and data.</li><li>Network or internet failure interrupts service.</li><li>Large data volumes need storage and analysis.</li><li>Battery devices need careful energy management.</li><li>Different makers and standards may not work together.</li><li>Privacy and ownership of data must be managed.</li></ul></div></div>
+    <div class="key">Exam tip: for “discuss advantages and challenges”, write 4 points each and give one example for each side.</div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>فائدے: آٹومیشن، ریموٹ مانیٹرنگ، بہتر فیصلے، توانائی کی بچت۔ مسائل: سیکیورٹی اور پرائیویسی کے خطرے، نیٹ ورک بند ہونا، بہت زیادہ ڈیٹا، بیٹری کا مسئلہ، اور مختلف کمپنیوں کے آلات کا آپس میں نہ چلنا۔</div>
+  </article>
+
+  <div class="card"><b>📝 Exam questions (Topic 1)</b>
+    <details><summary>Define the Internet of Things and give two examples.</summary>IoT is a network of physical objects with sensors, software and connectivity that collect and exchange data and may act automatically. Examples: a smart watch sending heart-rate data to a phone; a smart AC that switches on when the room is hot.</details>
+    <details><summary>What is the backbone of an IoT network?</summary>The internet: it connects the devices and lets them share data and communicate.</details>
+    <details><summary>Explain the working of an IoT system with an example.</summary>Four steps: Sense (sensor measures), Connect (data sent over a network), Process (gateway/edge/cloud analyses), Act (actuator responds or user is alerted). Example: a soil-moisture sensor sends readings over Wi-Fi; the platform finds the soil too dry; a valve opens.</details>
+    <details><summary>Differentiate data, information and action.</summary>Data is a raw measurement (38 °C). Information is data in context (room is hotter than the limit). Action is the response (turn on the cooling).</details>
+    <details><summary>What is an IoT gateway?</summary>A device that connects local devices to another network such as the internet, can translate protocols and can filter or process data.</details>
+    <details><summary>List the advantages and challenges of IoT.</summary>Advantages: automation, remote monitoring, better decisions, energy saving, predictive maintenance. Challenges: security, network failure, data volume, battery limits, compatibility, privacy.</details></div>
+</section>
+<!-- ============================ TOPIC 2 ============================ -->
+<section class="page" id="c2">
+  <h1>Characteristics and components</h1>
+  <p>The features that make IoT different, and the parts every IoT system is built from.</p>
+
+  <article class="topic" data-id="c2-1" data-title="Characteristics of IoT">
+    <h3>Characteristics of IoT</h3>
+    <div class="short">Characteristics are the <b>special features</b> that make IoT different from a normal system. Learn the main 8, then the extras.</div>
+    <h4>Main characteristics (learn these 8)</h4>
+    <div class="pts">
+      <div class="pt"><span class="n">1</span><div><b>Connectivity</b><p>Devices are connected through Wi-Fi, Bluetooth, 5G or cellular and can send and receive data. <i>Example: a smart meter sends readings to the utility company.</i></p></div></div>
+      <div class="pt"><span class="n">2</span><div><b>Sensing</b><p>Devices collect real-world data using sensors (temperature, smoke, camera, GPS). <i>Example: a smoke sensor detects fire.</i></p></div></div>
+      <div class="pt"><span class="n">3</span><div><b>Intelligence</b><p>Data is analysed to support smart, automated decisions. <i>Example: the system spots unusual energy use.</i></p></div></div>
+      <div class="pt"><span class="n">4</span><div><b>Automation</b><p>Tasks happen with little or no human input. <i>Example: lights switch off when the room is empty.</i></p></div></div>
+      <div class="pt"><span class="n">5</span><div><b>Scalability</b><p>The system can grow to include thousands or millions of devices. <i>Example: a city connects thousands of parking sensors.</i></p></div></div>
+      <div class="pt"><span class="n">6</span><div><b>Interoperability / Heterogeneity</b><p>Devices from different vendors, platforms and technologies work together. <i>Example: a phone, a sensor and a cloud server exchange data.</i></p></div></div>
+      <div class="pt"><span class="n">7</span><div><b>Security</b><p>Data and devices must be protected from unauthorised access and cyber-attacks. <i>Example: only an authorised user can unlock a smart door.</i></p></div></div>
+      <div class="pt"><span class="n">8</span><div><b>Remote control and monitoring</b><p>Devices can be monitored and managed from anywhere. <i>Example: watch your home CCTV live on your phone.</i></p></div></div></div>
+    <h4>More characteristics (from other notes)</h4>
+    <div class="scroll"><table><tr><th>Characteristic</th><th>Easy explanation</th></tr>
+      <tr><td><b>Data processing</b></td><td>After collection the device or the cloud processes the data (if temperature is too high, decide what to do).</td></tr>
+      <tr><td><b>Data analysis</b></td><td>Processed data is analysed to find patterns (a month of electricity data shows when you use most power).</td></tr>
+      <tr><td><b>Real-time monitoring</b></td><td>See everything live on your mobile from anywhere.</td></tr>
+      <tr><td><b>Unique identity</b></td><td>Each device can be recognised separately (every tracker has its own ID).</td></tr>
+      <tr><td><b>Dynamic changes</b></td><td>Status, location and network conditions may change (a vehicle tracker moves between coverage areas).</td></tr>
+      <tr><td><b>Energy awareness</b></td><td>Many devices use very little power (a battery sensor sleeps between readings).</td></tr></table></div>
+    <div class="key">Exam tip: if asked for “any five characteristics”, write <b>connectivity, sensing, intelligence, automation, security</b> with one line each.</div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>آئی او ٹی کی اہم خصوصیات: کنیکٹیویٹی (نیٹ ورک سے جڑنا)، سینسنگ، ذہانت، آٹومیشن، اسکیل ایبلٹی (لاکھوں ڈیوائسز)، انٹر آپریبلٹی (مختلف کمپنیوں کے آلات کا مل کر چلنا)، سیکیورٹی، اور ریموٹ کنٹرول۔</div>
+  </article>
+
+  <article class="topic" data-id="c2-2" data-title="Components of an IoT system">
+    <h3>Components of an IoT system</h3>
+    <div class="short">An IoT system is built from <b>sensors, actuators, connectivity, a processor, a gateway, a cloud and database, an app and a power source</b>.</div>
+    <div class="fig"><p class="cap">Figure: how the components fit together</p>
+      <div class="flow"><div class="nd c-a"><span class="ic">🌡️</span><b>Sensors</b><small>input</small></div><div class="ar">→</div><div class="nd c-b"><span class="ic">🧠</span><b>Microcontroller</b><small>local brain</small></div><div class="ar">→</div><div class="nd c-c"><span class="ic">🛜</span><b>Connectivity + gateway</b><small>Wi-Fi, BLE, 5G</small></div><div class="ar">→</div><div class="nd c-d"><span class="ic">☁️</span><b>Cloud + database</b><small>store, analyse</small></div><div class="ar">→</div><div class="nd c-e"><span class="ic">📱</span><b>Application</b><small>user control</small></div></div>
+      <p class="note">Commands travel back the same way to the <b>actuators</b> (⚙️ motor, valve, lock). A <b>power source</b> (battery, mains, solar) feeds the devices.</p></div>
+    <h4>The components</h4>
+    <div class="pts">
+      <div class="pt"><span class="n">1</span><div><b>Sensors</b><p>Measure or detect physical conditions. <i>Temperature, humidity, motion, gas, light, GPS, heart-rate.</i></p></div></div>
+      <div class="pt"><span class="n">2</span><div><b>Actuators</b><p>Carry out physical actions when they receive a command. <i>Motor, pump, relay, valve, smart lock.</i></p></div></div>
+      <div class="pt"><span class="n">3</span><div><b>Connectivity</b><p>Moves data between devices, gateway and cloud. Without it IoT cannot share data. <i>Wi-Fi, Bluetooth, Ethernet, cellular, Zigbee.</i></p></div></div>
+      <div class="pt"><span class="n">4</span><div><b>Microcontroller / processor</b><p>The small “brain” of the device. It processes sensor data and controls sensors and actuators. <i>Arduino, ESP32, Raspberry Pi.</i></p></div></div>
+      <div class="pt"><span class="n">5</span><div><b>Gateway</b><p>A bridge between local devices and the internet/cloud. It connects many devices and translates protocols.</p></div></div>
+      <div class="pt"><span class="n">6</span><div><b>Cloud / database</b><p>Stores and processes all IoT data so old data can be seen at any time. <i>Cloud storage, IoT platform.</i></p></div></div>
+      <div class="pt"><span class="n">7</span><div><b>Application / user interface</b><p>Where the user sees data and controls devices. <i>Mi Home app, web dashboard.</i></p></div></div>
+      <div class="pt"><span class="n">8</span><div><b>Power source</b><p>Supplies energy to the devices. <i>Battery, mains electricity, solar panel.</i></p></div></div></div>
+    <div class="key">If your teacher gives only 5 components: <b>sensors &amp; devices · connectivity · data processing · cloud storage · user interface</b>. If 7: add <b>actuators</b> and <b>microcontroller</b> / <b>gateway</b> as taught.</div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>اجزا: سینسر (ڈیٹا لیتا ہے)، ایکچویٹر (کام کرتا ہے)، کنیکٹیویٹی (نیٹ ورک)، مائیکرو کنٹرولر (چھوٹا دماغ)، گیٹ وے (پُل)، کلاؤڈ/ڈیٹا بیس (محفوظ کرنا)، ایپلیکیشن (یوزر انٹرفیس)، اور پاور سورس۔</div>
+  </article>
+
+  <article class="topic" data-id="c2-3" data-title="Sensor vs actuator">
+    <h3>Sensor vs actuator</h3>
+    <div class="short">A <b>sensor senses</b> (input); an <b>actuator acts</b> (output).</div>
+    <div class="compare"><div><h5>🌡️ Sensor</h5><ul><li>Takes <b>input</b> from the environment.</li><li>Measures or detects.</li><li>Gives data to the controller.</li><li><b>Examples:</b> temperature, humidity, motion, smoke, light, GPS, camera.</li></ul></div>
+    <div><h5>⚙️ Actuator</h5><ul><li>Produces <b>output</b> in the environment.</li><li>Moves, switches, opens, closes or controls.</li><li>Takes commands from the controller.</li><li><b>Examples:</b> fan motor, pump, valve, relay, smart lock, buzzer.</li></ul></div></div>
+    <h4>Example: automatic fan</h4>
+    <div class="flow"><div class="nd c-a"><span class="ic">🌡️</span><b>Temperature sensor</b><small>reads 34 °C</small></div><div class="ar">→</div><div class="nd c-c"><span class="ic">🧠</span><b>Controller</b><small>limit is 30 °C: too hot</small></div><div class="ar">→</div><div class="nd c-d"><span class="ic">🌀</span><b>Actuator (fan motor)</b><small>starts</small></div></div>
+    <div class="key">Memory trick: <b>Sensor senses, actuator acts.</b> Sensor = INPUT. Actuator = OUTPUT.</div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>سینسر ماحول سے معلومات لیتا ہے (ان پٹ) اور ایکچویٹر کمانڈ ملنے پر عملی کام کرتا ہے (آؤٹ پٹ)۔ مثال: ٹمپریچر سینسر گرمی ماپتا ہے، کنٹرولر فیصلہ کرتا ہے اور پنکھے کی موٹر (ایکچویٹر) چل پڑتی ہے۔</div>
+  </article>
+
+  <article class="topic" data-id="c2-4" data-title="The brain: microcontroller, microprocessor and embedded system">
+    <h3>The brain: microcontroller, microprocessor and embedded system</h3>
+    <div class="short">The <b>microcontroller</b> is a single chip with processor, memory and input/output; it is the brain of a small IoT device.</div>
+    <h4>Microcontroller (microchip)</h4>
+    <p>A <b>single chip</b> that contains a processor, <b>memory</b> and <b>input/output</b> pins. It processes data and runs the program (runtime) for a <b>specific task</b>. <i>Examples: Arduino, ESP32.</i></p>
+    <h4>Microprocessor / single-board computer</h4>
+    <p>A more powerful processor, usually on a board that can run a <b>full operating system</b> and complex applications. <i>Example: Raspberry Pi.</i></p>
+    <h4>Embedded system</h4>
+    <p>A computer system built <b>inside</b> an appliance or sensor to do one dedicated job: washing machine, smart TV, temperature sensor.</p>
+    <h4>Comparison</h4>
+    <div class="scroll"><table><tr><th></th><th>Microcontroller</th><th>Single-board computer</th></tr>
+      <tr><td><b>Purpose</b></td><td>One specific embedded task</td><td>General, more complex applications</td></tr>
+      <tr><td><b>Operating system</b></td><td>Usually none, runs one program</td><td>Full OS (e.g. Linux)</td></tr>
+      <tr><td><b>Power use</b></td><td>Very low</td><td>Higher</td></tr>
+      <tr><td><b>Examples</b></td><td>Arduino, ESP32</td><td>Raspberry Pi</td></tr></table></div>
+    <p class="muted">The exact capabilities depend on the model.</p>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>مائیکرو کنٹرولر ایک ہی چپ ہے جس میں پروسیسر، میموری اور ان پٹ/آؤٹ پٹ ہوتے ہیں؛ یہ ایک مخصوص کام کے لیے ہے (Arduino، ESP32)۔ سنگل بورڈ کمپیوٹر (Raspberry Pi) پر مکمل آپریٹنگ سسٹم چل سکتا ہے۔ ایمبیڈڈ سسٹم کسی آلے کے اندر ایک خاص کام کرتا ہے۔</div>
+  </article>
+
+  <article class="topic" data-id="c2-5" data-title="PEAS: describing an intelligent agent">
+    <h3>PEAS: describing an intelligent agent</h3>
+    <div class="short">PEAS = <b>Performance, Environment, Actuators, Sensors</b>: a four-part way to describe a smart system.</div>
+    <h4>What PEAS means</h4>
+    <div class="pts">
+      <div class="pt"><span class="n">P</span><div><b>Performance</b><p>How do we judge success? (safety, speed, comfort)</p></div></div>
+      <div class="pt"><span class="n">E</span><div><b>Environment</b><p>Where does it work? (roads, traffic, weather)</p></div></div>
+      <div class="pt"><span class="n">A</span><div><b>Actuators</b><p>How does it act on the world? (steering, brakes)</p></div></div>
+      <div class="pt"><span class="n">S</span><div><b>Sensors</b><p>How does it observe the world? (cameras, radar)</p></div></div></div>
+    <h4>Example: self-driving car</h4>
+    <div class="scroll"><table><tr><th>Part</th><th>Self-driving car</th></tr>
+      <tr><td><b>Performance</b></td><td>Safety, speed, legal compliance, passenger comfort</td></tr>
+      <tr><td><b>Environment</b></td><td>Roads, traffic, weather, signals</td></tr>
+      <tr><td><b>Actuators</b></td><td>Steering, accelerator, brake, indicators, horn</td></tr>
+      <tr><td><b>Sensors</b></td><td>Cameras, LiDAR, radar, GPS, speedometer</td></tr></table></div>
+    <div class="key">Memory trick: the agent <b>Senses</b> the <b>Environment</b>, then <b>Acts</b> through actuators, judged by <b>Performance</b>.</div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>PEAS کا مطلب ہے پرفارمنس (کامیابی کا پیمانہ)، انوائرنمنٹ (ماحول)، ایکچویٹرز (عمل کے ذرائع) اور سینسرز (مشاہدے کے ذرائع)۔ سیلف ڈرائیونگ کار میں: حفاظت، سڑک/ٹریفک، اسٹیئرنگ/بریک، اور کیمرے/لائیڈار/ریڈار۔</div>
+  </article>
+
+  <div class="card"><b>📝 Exam questions (Topic 2)</b>
+    <details><summary>Write any five characteristics of IoT.</summary>Connectivity, sensing, intelligence, automation, scalability (also interoperability, security, remote control). Give a one-line explanation each.</details>
+    <details><summary>Describe the main components of IoT and the role of each.</summary>Sensors collect data; actuators act; connectivity moves data; microcontroller processes locally; gateway bridges to the internet; cloud/database stores and analyses; application lets the user monitor and control; power source supplies energy.</details>
+    <details><summary>Differentiate between a sensor and an actuator.</summary>A sensor takes input from the environment and measures or detects (temperature sensor). An actuator produces output and moves or switches something (fan motor).</details>
+    <details><summary>What is a microcontroller? Give two examples.</summary>A single chip with a processor, memory and input/output that controls a specific embedded task. Examples: Arduino, ESP32.</details>
+    <details><summary>Explain PEAS for a self-driving car.</summary>Performance: safety, speed, legal compliance, comfort. Environment: roads, traffic, weather, signals. Actuators: steering, accelerator, brake, indicators, horn. Sensors: cameras, LiDAR, radar, GPS, speedometer.</details></div>
+</section>
+<!-- ============================ TOPIC 3 ============================ -->
+<section class="page" id="c3">
+  <h1>Frameworks and IoT devices</h1>
+  <p>The tools used to build IoT systems, and the devices and boards that sit at the “things” end.</p>
+
+  <article class="topic" data-id="c3-1" data-title="What is an IoT framework?">
+    <h3>What is an IoT framework?</h3>
+    <div class="short">An IoT framework is a <b>ready-made set of tools, rules and services</b> for building, connecting, managing and securing IoT systems.</div>
+    <h4>Definition</h4>
+    <p>A collection of <b>software tools, libraries, protocols and services</b> that helps developers design, develop, connect, manage and control IoT devices and applications. Developers do not have to build every part from zero.</p>
+    <h4>What a framework usually provides</h4>
+    <ul><li>Device registration and identity management.</li><li>Secure communication and access control.</li><li>Data collection, storage and processing.</li><li>Rules, alerts and automation.</li><li>Dashboards, APIs and integration with other software.</li><li>Device monitoring, updates and lifecycle management.</li></ul>
+    <h4>Layers inside a framework</h4>
+    <div class="stack">
+      <div class="ly c-e"><span class="no">4</span><div><b>Application layer</b><span class="d">User sees everything on a mobile app. Monitor and control devices.</span></div></div>
+      <div class="ly c-c"><span class="no">3</span><div><b>Processing layer</b><span class="d">Stores data and makes decisions (cloud checks the data).</span></div></div>
+      <div class="ly c-b"><span class="no">2</span><div><b>Network / communication layer</b><span class="d">Sends data to the cloud: Wi-Fi, Bluetooth, Zigbee, cellular.</span></div></div>
+      <div class="ly c-a"><span class="no">1</span><div><b>Device layer</b><span class="d">Physical devices and sensors collect data.</span></div></div>
+      <div class="ly c-d"><span class="no">★</span><div><b>Security and management (across all)</b><span class="d">Authentication, access control, password protection.</span></div></div></div>
+    <div class="key"><b>Framework ≠ architecture.</b> Architecture describes <i>how the parts are organised</i> (layers). A framework gives <i>tools and services</i> to build and run the system.</div>
+    <h4>Advantages of using a framework</h4>
+    <div class="scroll"><table><tr><th>Advantage</th><th>Meaning</th></tr><tr><td>Easy development</td><td>Ready-made tools</td></tr><tr><td>Connectivity</td><td>Connects different devices</td></tr><tr><td>Automation</td><td>Supports automatic operations</td></tr><tr><td>Data management</td><td>Collect, store, process data</td></tr><tr><td>Security</td><td>Tools to protect devices and data</td></tr><tr><td>Scalability</td><td>Add more devices when needed</td></tr></table></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>IoT فریم ورک سافٹ ویئر ٹولز، لائبریریوں اور سروسز کا مجموعہ ہے جو ڈیوائسز بنانے، جوڑنے اور سنبھالنے میں مدد دیتا ہے۔ آرکیٹیکچر بتاتا ہے کہ حصے کیسے ترتیب میں ہیں؛ فریم ورک وہ ٹولز دیتا ہے جن سے سسٹم بنتا ہے۔</div>
+  </article>
+
+  <article class="topic" data-id="c3-2" data-title="Common frameworks and platforms">
+    <h3>Common frameworks and platforms</h3>
+    <div class="short">Know the names: <b>AWS IoT, Azure IoT, ThingsBoard, Node-RED, FIWARE</b> (platforms) and <b>Arduino, Raspberry Pi</b> (hardware frameworks).</div>
+    <h4>Platforms</h4>
+    <div class="scroll"><table><tr><th>Framework / platform</th><th>Main purpose</th><th>Typical use</th></tr>
+      <tr><td><b>AWS IoT</b></td><td>Amazon cloud services for device connection, messaging, management and data processing</td><td>Connected industrial equipment, remote machine monitoring</td></tr>
+      <tr><td><b>Azure IoT</b></td><td>Microsoft cloud platform to connect, manage and monitor devices</td><td>Enterprise and industrial IoT, smart factory temperature monitoring</td></tr>
+      <tr><td><b>ThingsBoard</b></td><td>Open-source platform: device management, data collection, dashboards, rules</td><td>Smart buildings, monitoring dashboards</td></tr>
+      <tr><td><b>Node-RED</b></td><td>Visual, flow-based programming: wire devices, APIs and services together <b>without much code</b></td><td>Prototypes, automation, live dashboards</td></tr>
+      <tr><td><b>FIWARE</b></td><td>Open-source components and data models for context data</td><td>Smart cities</td></tr>
+      <tr><td><b>Google Cloud</b></td><td>Scalable cloud services for storage and analysis of IoT data</td><td>Smart agriculture analytics</td></tr></table></div>
+    <p class="muted">Note: Google Cloud's old “Cloud IoT Core” service was retired in 2023; Google Cloud can still be used for IoT with its other services.</p>
+    <h4>Hardware frameworks</h4>
+    <div class="compare"><div><h5>Arduino</h5><p>Open-source electronics platform for IoT projects. Supports sensors, motors and other parts. Great for beginners. <i>Example: street lights that switch on when it gets dark.</i></p></div><div><h5>Raspberry Pi</h5><p>A small, low-cost computer that can run Python and connect to sensors. <i>Example: smart security camera, home automation.</i></p></div></div>
+    <h4>A simple “framework stack” (from class notes)</h4>
+    <div class="scroll"><table><tr><th>Part</th><th>Choice</th></tr>
+      <tr><td><b>Hardware</b></td><td>ESP32 board (has Wi-Fi and Bluetooth)</td></tr>
+      <tr><td><b>Language</b></td><td>MicroPython or Arduino (C++)</td></tr>
+      <tr><td><b>Communication</b></td><td>MQTT protocol</td></tr>
+      <tr><td><b>Dashboard</b></td><td>Node-RED (visual dashboard, little code needed)</td></tr></table></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>پلیٹ فارم: AWS IoT اور Azure IoT (کلاؤڈ)، ThingsBoard (اوپن سورس ڈیش بورڈ)، Node-RED (بغیر کوڈ کے بصری فلو)، FIWARE (اسمارٹ سٹی)۔ ہارڈ ویئر: Arduino (ابتدائی طلبہ کے لیے) اور Raspberry Pi (چھوٹا کمپیوٹر)۔ کلاس کا سادہ اسٹیک: ESP32 + MicroPython/Arduino + MQTT + Node-RED۔</div>
+  </article>
+
+  <article class="topic" data-id="c3-3" data-title="IoT devices: types and examples">
+    <h3>IoT devices: types and examples</h3>
+    <div class="short">An IoT device is a physical electronic object that can <b>sense, process, communicate or act</b>. Some do all four, some only one or two.</div>
+    <h4>Five common types</h4>
+    <div class="pts">
+      <div class="pt"><span class="n">1</span><div><b>Wearables</b><p>Smart watches, fitness bands, health trackers.</p></div></div>
+      <div class="pt"><span class="n">2</span><div><b>Home devices</b><p>Smart bulbs, thermostats, cameras, locks, plugs.</p></div></div>
+      <div class="pt"><span class="n">3</span><div><b>Industrial devices</b><p>Machine sensors, smart meters, equipment monitors.</p></div></div>
+      <div class="pt"><span class="n">4</span><div><b>Environmental devices</b><p>Air-quality, weather, water-level and soil sensors.</p></div></div>
+      <div class="pt"><span class="n">5</span><div><b>Transport devices</b><p>GPS trackers, connected vehicle sensors, fleet monitors.</p></div></div></div>
+    <h4>Not all devices are equal</h4>
+    <ul><li>A <b>sensor-only</b> device just measures and reports.</li><li>An <b>actuator-only</b> device just carries out commands.</li><li>A <b>smart device</b> (like a smart AC) senses, communicates, processes and acts.</li></ul>
+    <div class="trybox"><b>🔬 Try it: tap a device in the Device zoo to see what it senses, how it connects and what it does.</b><button class="b" data-lab="zoo">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>IoT ڈیوائس وہ فزیکل الیکٹرانک چیز ہے جو سینس، پروسیس، رابطہ یا عمل کر سکتی ہے۔ اقسام: پہننے والی (گھڑی)، گھریلو (بلب، لاک)، صنعتی (مشین سینسر)، ماحولیاتی (ہوا/موسم) اور ٹرانسپورٹ (GPS ٹریکر)۔</div>
+  </article>
+
+  <article class="topic" data-id="c3-4" data-title="Development boards: Arduino, ESP32, Raspberry Pi, micro:bit">
+    <h3>Development boards: Arduino, ESP32, Raspberry Pi, micro:bit</h3>
+    <div class="short">Boards are the “brains” students use to build IoT projects: <b>Arduino and ESP32 are microcontrollers; Raspberry Pi is a small computer.</b></div>
+    <h4>The four boards</h4>
+    <div class="scroll"><table><tr><th>Board</th><th>What it is</th><th>Typical role</th></tr>
+      <tr><td><b>Arduino</b></td><td>Family of microcontroller boards</td><td>Learning and simple sensor-control projects</td></tr>
+      <tr><td><b>ESP32</b></td><td>Popular microcontroller with built-in <b>Wi-Fi and Bluetooth</b> (many variants)</td><td>Wi-Fi sensors and IoT nodes</td></tr>
+      <tr><td><b>Raspberry Pi</b></td><td>Single-board computer that runs an operating system</td><td>Gateways, cameras, complex apps</td></tr>
+      <tr><td><b>micro:bit</b></td><td>Small educational board</td><td>Learning programming and physical computing</td></tr></table></div>
+    <h4>Common sensor used in labs: DHT11</h4>
+    <p>The <b>DHT11</b> measures <b>temperature and humidity</b>. Together with an ESP32 it forms a simple Wi-Fi room monitor.</p>
+    <h4>Which board should I choose?</h4>
+    <ul><li>Need <b>Wi-Fi built in</b>, low cost, low power → <b>ESP32</b>.</li><li>Learning basics, simple control → <b>Arduino</b> (needs an extra module for Wi-Fi on many models).</li><li>Need an OS, camera, Python, heavier processing → <b>Raspberry Pi</b>.</li></ul>
+    <div class="trybox"><b>🔬 Try it: build your own IoT device in the Device builder and see whether your parts work together.</b><button class="b" data-lab="build">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>Arduino اور ESP32 مائیکرو کنٹرولر ہیں؛ ESP32 میں Wi-Fi اور Bluetooth پہلے سے موجود ہوتے ہیں۔ Raspberry Pi ایک چھوٹا کمپیوٹر ہے جس پر آپریٹنگ سسٹم چلتا ہے۔ micro:bit تعلیمی بورڈ ہے۔ DHT11 درجہ حرارت اور نمی ناپنے کا سینسر ہے۔</div>
+  </article>
+
+  <article class="topic" data-id="c3-5" data-title="Mini project: smart home temperature monitor">
+    <h3>Mini project: smart home temperature monitor</h3>
+    <div class="short">A full example: <b>DHT11 + ESP32 → Wi-Fi → MQTT → broker → cloud rule → dashboard/alert.</b></div>
+    <div class="fig"><p class="cap">Figure: the project, layer by layer</p>
+      <div class="flow"><div class="nd c-a"><span class="ic">🌡️</span><b>Device layer</b><small>DHT11 on ESP32 reads room temperature every 10 s</small></div><div class="ar">→</div><div class="nd c-b"><span class="ic">📡</span><b>Network layer</b><small>ESP32 joins home Wi-Fi, sends via MQTT to a Mosquitto broker</small></div><div class="ar">→</div><div class="nd c-c"><span class="ic">☁️</span><b>Processing layer</b><small>AWS IoT Core receives, stores, runs a rule: alert if temp &gt; 35 °C</small></div><div class="ar">→</div><div class="nd c-e"><span class="ic">📱</span><b>Application layer</b><small>Node-RED dashboard shows live graph; phone gets a notification</small></div></div></div>
+    <h4>Step by step</h4>
+    <div class="pts">
+      <div class="pt"><span class="n">1</span><div><b>Device layer</b><p>A <b>DHT11</b> sensor is connected to an <b>ESP32</b>. It measures room temperature every <b>10 seconds</b>.</p></div></div>
+      <div class="pt"><span class="n">2</span><div><b>Network layer</b><p>The ESP32 connects to home Wi-Fi and sends the reading using <b>MQTT</b> to a <b>Mosquitto</b> broker.</p></div></div>
+      <div class="pt"><span class="n">3</span><div><b>Processing layer</b><p><b>AWS IoT Core</b> receives the message, stores it and triggers an <b>alert rule</b> if the temperature goes above <b>35 °C</b>.</p></div></div>
+      <div class="pt"><span class="n">4</span><div><b>Application layer</b><p>A <b>Node-RED</b> dashboard shows a live temperature graph, and the user gets a phone notification when the alert fires.</p></div></div></div>
+    <div class="key">Use this as your “real example” whenever a question asks you to explain an architecture with an example.</div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>DHT11 سینسر ESP32 سے جڑا ہوتا ہے اور ہر 10 سیکنڈ بعد کمرے کا درجہ حرارت ناپتا ہے۔ ESP32 وائی فائی سے MQTT کے ذریعے Mosquitto بروکر کو ڈیٹا بھیجتا ہے۔ AWS IoT Core اسے محفوظ کرتا ہے اور اگر درجہ حرارت 35 ڈگری سے اوپر جائے تو الرٹ چلاتا ہے۔ Node-RED ڈیش بورڈ لائیو گراف دکھاتا ہے اور فون پر نوٹیفکیشن آتا ہے۔</div>
+  </article>
+
+  <div class="card"><b>📝 Exam questions (Topic 3)</b>
+    <details><summary>What is an IoT framework? What does it provide?</summary>A set of tools, libraries, protocols and services for designing, connecting, managing and securing IoT systems. It provides device identity, secure communication, data storage and processing, rules and alerts, dashboards and APIs, and device management.</details>
+    <details><summary>Differentiate between a framework and an architecture.</summary>Architecture describes how the parts are organised (layers). A framework provides tools and services to build and operate the system.</details>
+    <details><summary>Name five IoT frameworks/platforms and one use of each.</summary>AWS IoT (remote machine monitoring), Azure IoT (smart factory monitoring), ThingsBoard (dashboards), Node-RED (visual automation), FIWARE (smart cities). Also Arduino and Raspberry Pi as hardware frameworks.</details>
+    <details><summary>Name the types of IoT devices with examples.</summary>Wearables (smart watch), home (smart bulb), industrial (machine sensor), environmental (air-quality sensor), transport (GPS tracker).</details>
+    <details><summary>Compare Arduino, ESP32 and Raspberry Pi.</summary>Arduino: microcontroller for learning and simple control. ESP32: microcontroller with built-in Wi-Fi and Bluetooth. Raspberry Pi: single-board computer that runs an OS for complex applications.</details></div>
+</section>
+<!-- ============================ TOPIC 4 ============================ -->
+<section class="page" id="c4">
+  <h1>IoT architecture: 3, 4 and 5 layers</h1>
+  <p>How an IoT system is organised into layers, from the sensors at the bottom to the user (or business) at the top.</p>
+
+  <article class="topic" data-id="c4-1" data-title="Three-layer architecture">
+    <h3>Three-layer architecture</h3>
+    <div class="short">The basic model: <b>Perception → Network → Application</b>. Memory trick: <b>collect · transfer · use</b>.</div>
+    <div class="fig"><p class="cap">Figure: the 3-layer model (data goes UP, commands come DOWN)</p>
+      <div class="stack">
+        <div class="ly c-e"><span class="no">3</span><div><b>Application layer</b><span class="d">Services for the user: smart home app, health dashboard, smart agriculture.</span></div></div>
+        <div class="dn">▲ data · ▼ commands</div>
+        <div class="ly c-b"><span class="no">2</span><div><b>Network layer</b><span class="d">Transfers data: Wi-Fi, Bluetooth, 5G, Ethernet, routers, gateways.</span></div></div>
+        <div class="dn">▲ data · ▼ commands</div>
+        <div class="ly c-a"><span class="no">1</span><div><b>Perception layer</b><span class="d">Physical layer: sensors, RFID, cameras, GPS, actuators.</span></div></div></div></div>
+    <h4>1. Perception layer (bottom)</h4>
+    <p>The <b>physical layer</b>. It collects information from the real world using <b>sensors, RFID tags and cameras</b> and may also perform actions through actuators. <i>Example: a temperature sensor measures room temperature.</i></p>
+    <h4>2. Network layer (middle)</h4>
+    <p>Moves data between the perception layer and the application layer over the internet or other networks: <b>Wi-Fi, Bluetooth, 5G, cellular, Ethernet</b>. <i>Example: the reading is sent through Wi-Fi.</i></p>
+    <h4>3. Application layer (top)</h4>
+    <p>Delivers the <b>service to the end user</b>: the user sees data and controls devices on an app. <i>Example: a smart home app displays room temperature.</i></p>
+    <h4>Example: smart agriculture</h4>
+    <ul><li><b>Perception:</b> soil sensor measures moisture.</li><li><b>Network:</b> reading travels over a wireless link and gateway.</li><li><b>Application:</b> farmer sees the reading and gets an alert, or irrigation starts automatically.</li></ul>
+    <div class="key">Best for: <b>understanding the basic concepts</b>. Processing is not shown as a separate layer.</div>
+    <div class="trybox"><b>🔬 Try it: send a data packet up through the layers and place devices in the right layer.</b><button class="b" data-lab="layers">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>تین لیئر ماڈل: ① پرسیپشن (سینسر ڈیٹا جمع کرتے ہیں) ② نیٹ ورک (ڈیٹا منتقل ہوتا ہے) ③ ایپلیکیشن (یوزر کو سروس ملتی ہے)۔ یاد رکھنے کی ترکیب: جمع کرو، بھیجو، استعمال کرو۔ پروسیسنگ الگ لیئر نہیں ہے۔</div>
+  </article>
+
+  <article class="topic" data-id="c4-2" data-title="Four-layer architecture">
+    <h3>Four-layer architecture</h3>
+    <div class="short">Adds a separate <b>Processing (middleware) layer</b>: Perception → Network → Processing → Application.</div>
+    <div class="fig"><p class="cap">Figure: the 4-layer model</p>
+      <div class="stack">
+        <div class="ly c-e"><span class="no">4</span><div><b>Application layer</b><span class="d">User-facing services: smart home, healthcare, logistics, smart farming.</span></div></div>
+        <div class="ly c-c"><span class="no">3</span><div><b>Processing (middleware) layer</b><span class="d">Stores, filters, analyses and manages data: edge server, cloud database, IoT platform, analytics.</span></div></div>
+        <div class="ly c-b"><span class="no">2</span><div><b>Network / transport layer</b><span class="d">Moves data: Wi-Fi, 5G, Ethernet, Bluetooth, gateway.</span></div></div>
+        <div class="ly c-a"><span class="no">1</span><div><b>Perception / device layer</b><span class="d">Collects physical data and identifies objects: sensors, RFID, camera.</span></div></div></div></div>
+    <h4>1. Perception / Device layer</h4>
+    <p>Collects data from the physical world using sensors, and controls the physical world with <b>actuators</b> (for example, a motion sensor detects movement; actuators switch things).</p>
+    <h4>2. Network / Transport layer</h4>
+    <p>Transmits the collected data to a <b>gateway or cloud</b>. Common technologies: Wi-Fi, Bluetooth, <b>Zigbee, LoRa</b> and cellular.</p>
+    <h4>3. Processing (middleware) layer</h4>
+    <p><b>Stores, processes and analyses</b> the data. Platforms like <b>AWS IoT Core and ThingsBoard</b> work at this layer: they receive messages, store them and trigger rules (for example “if temperature &gt; 35 °C, send an alert”).</p>
+    <h4>4. Application layer</h4>
+    <p>Delivers the service to the end user through <b>dashboards, alerts and mobile apps</b>. <i>Example: a Node-RED dashboard shows a live temperature graph and the user gets a phone notification when the alert fires.</i></p>
+    <h4>Example: smart healthcare</h4>
+    <ul><li><b>Perception:</b> a wearable measures a patient's pulse.</li><li><b>Network:</b> it sends readings to a phone or gateway.</li><li><b>Processing:</b> a platform stores and checks readings against set limits.</li><li><b>Application:</b> a dashboard shows readings and can notify an authorised caregiver.</li></ul>
+    <p class="muted">Different books use slightly different names. Follow the layer names your lecturer uses.</p>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>چار لیئر ماڈل میں پروسیسنگ (مڈل ویئر) الگ لیئر ہے: ① پرسیپشن/ڈیوائس ② نیٹ ورک/ٹرانسپورٹ ③ پروسیسنگ (ڈیٹا محفوظ اور تجزیہ، مثلاً AWS IoT Core) ④ ایپلیکیشن (ڈیش بورڈ اور الرٹ)۔</div>
+  </article>
+
+  <article class="topic" data-id="c4-3" data-title="Five-layer architecture">
+    <h3>Five-layer architecture</h3>
+    <div class="short">Adds a <b>Business layer</b> on top: Perception → Transport → Processing → Application → Business.</div>
+    <div class="fig"><p class="cap">Figure: the 5-layer model</p>
+      <div class="stack">
+        <div class="ly c-d"><span class="no">5</span><div><b>Business layer</b><span class="d">Manages the whole IoT system: business plans, privacy, security, decides how data is used (decision making).</span></div></div>
+        <div class="ly c-e"><span class="no">4</span><div><b>Application layer</b><span class="d">For the user: app and dashboards (smart city, smart home app).</span></div></div>
+        <div class="ly c-c"><span class="no">3</span><div><b>Processing (middleware) layer</b><span class="d">Stores and processes data, takes decisions: cloud, database.</span></div></div>
+        <div class="ly c-b"><span class="no">2</span><div><b>Network (transport) layer</b><span class="d">Sends data between layers: Wi-Fi, 5G, NFC.</span></div></div>
+        <div class="ly c-a"><span class="no">1</span><div><b>Perception layer</b><span class="d">Bottom layer; sensors collect data from the environment: temperature sensor, camera.</span></div></div></div></div>
+    <h4>What is new: the business layer</h4>
+    <p>The <b>business layer</b> manages the entire IoT system: it makes <b>business plans</b>, decides <b>how data will be used</b>, and looks after <b>privacy and security</b> rules. It sits above the application layer.</p>
+    <h4>Quick examples for each layer</h4>
+    <div class="scroll"><table><tr><th>Layer</th><th>Example</th></tr>
+      <tr><td><b>Perception</b></td><td>Sensor</td></tr><tr><td><b>Transport</b></td><td>Wi-Fi, NFC</td></tr><tr><td><b>Processing</b></td><td>Cloud database</td></tr><tr><td><b>Application</b></td><td>Smart city app</td></tr><tr><td><b>Business</b></td><td>Decision making</td></tr></table></div>
+    <div class="key">Memory trick (bottom → top): <b>P-T-P-A-B</b> = <b>P</b>erception · <b>T</b>ransport · <b>P</b>rocessing · <b>A</b>pplication · <b>B</b>usiness.</div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>پانچ لیئر ماڈل میں سب سے اوپر بزنس لیئر ہے جو پورے سسٹم کو مینج کرتی ہے: بزنس پلان، پرائیویسی، سیکیورٹی، اور فیصلہ کہ ڈیٹا کیسے استعمال ہوگا۔ نیچے سے اوپر: Perception, Transport, Processing, Application, Business۔</div>
+  </article>
+
+  <article class="topic" data-id="c4-4" data-title="3 vs 4 vs 5 layers (comparison)">
+    <h3>3 vs 4 vs 5 layers (comparison)</h3>
+    <div class="short">More layers = <b>more detail</b> about where processing and business decisions happen. The bottom layers stay the same.</div>
+    <div class="fig"><p class="cap">Figure: the three models side by side</p>
+      <div class="stacks">
+        <div class="col"><h5>3-layer</h5><div class="ly c-e">Application</div><div class="ly c-b">Network</div><div class="ly c-a">Perception</div></div>
+        <div class="col"><h5>4-layer</h5><div class="ly c-e">Application</div><div class="ly c-c">Processing</div><div class="ly c-b">Network / Transport</div><div class="ly c-a">Perception</div></div>
+        <div class="col"><h5>5-layer</h5><div class="ly c-d">Business</div><div class="ly c-e">Application</div><div class="ly c-c">Processing</div><div class="ly c-b">Transport</div><div class="ly c-a">Perception</div></div></div></div>
+    <div class="scroll"><table><tr><th></th><th>3-layer</th><th>4-layer</th><th>5-layer</th></tr>
+      <tr><td><b>Layers</b></td><td>Perception, Network, Application</td><td>Perception, Network, Processing, Application</td><td>Perception, Transport, Processing, Application, Business</td></tr>
+      <tr><td><b>Processing</b></td><td>Not separate</td><td>Separate layer</td><td>Separate layer</td></tr>
+      <tr><td><b>Business / management</b></td><td>No</td><td>No</td><td>Yes (business layer)</td></tr>
+      <tr><td><b>Best for</b></td><td>Understanding the basics</td><td>Showing where data processing happens</td><td>Full system incl. business and policy</td></tr></table></div>
+    <div class="key">The key difference 3 → 4: <b>processing becomes its own layer</b>. 4 → 5: <b>a business layer</b> is added on top. It does not mean a real product needs exactly that many physical devices.</div>
+    <h4>Three-<i>layer</i> model vs three-<i>tier</i> model</h4>
+    <div class="compare"><div><h5>Three-layer model</h5><p>Perception, Network and Application. Best for <b>understanding the basic concepts</b>.</p></div><div><h5>Three-tier model</h5><p><b>Device, Gateway and Cloud.</b> Best for <b>real projects</b> that need local processing and central storage.</p></div></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>3 لیئر میں پروسیسنگ الگ نہیں؛ 4 لیئر میں پروسیسنگ الگ لیئر بن جاتی ہے؛ 5 لیئر میں اوپر بزنس لیئر بھی شامل ہو جاتی ہے۔ تھری لیئر ماڈل تصور سمجھنے کے لیے ہے، جبکہ تھری ٹائر (ڈیوائس، گیٹ وے، کلاؤڈ) حقیقی پراجیکٹس کے لیے۔</div>
+  </article>
+
+  <article class="topic" data-id="c4-5" data-title="Trace an example through all layers">
+    <h3>Trace an example through all layers</h3>
+    <div class="short">In the exam, <b>explain each layer in order and follow one example through all of them.</b></div>
+    <h4>Practice case: smart farm</h4>
+    <p>A farm uses a soil sensor to measure moisture. The sensor sends readings to a local gateway. A platform checks the readings, and a water pump starts when the soil becomes too dry.</p>
+    <div class="scroll"><table><tr><th>Question</th><th>Answer</th></tr>
+      <tr><td>Which part is the sensor?</td><td>The soil-moisture sensor</td></tr>
+      <tr><td>Role of the gateway?</td><td>Connects the local sensor network to the platform and forwards (or filters) the data</td></tr>
+      <tr><td>Which layer collects the reading?</td><td>Perception layer</td></tr>
+      <tr><td>Which layer transfers it?</td><td>Network / transport layer</td></tr>
+      <tr><td>Where is the decision made?</td><td>Processing layer (platform checks the reading)</td></tr>
+      <tr><td>What is the actuator?</td><td>The water pump</td></tr>
+      <tr><td>A suitable network?</td><td>LoRaWAN for a large farm (long range, low power); Wi-Fi for a small one. Depends on size, coverage, power and infrastructure.</td></tr></table></div>
+    <h4>Same idea in another field</h4>
+    <div class="scroll"><table><tr><th>Layer</th><th>Smart home</th><th>Healthcare</th></tr>
+      <tr><td><b>Perception</b></td><td>Temperature sensor</td><td>Wearable pulse sensor</td></tr>
+      <tr><td><b>Network</b></td><td>Home Wi-Fi</td><td>Bluetooth to phone</td></tr>
+      <tr><td><b>Processing</b></td><td>Cloud checks the limit</td><td>Platform checks patient limits</td></tr>
+      <tr><td><b>Application</b></td><td>Phone app shows temperature</td><td>Caregiver dashboard and alert</td></tr></table></div>
+    <div class="trybox"><b>🔬 Try it: the Layer explorer lets you trace a data packet through the 3, 4 or 5 layers.</b><button class="b" data-lab="layers">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>امتحان میں ہر لیئر ترتیب سے بیان کریں اور ایک مثال شروع سے آخر تک چلائیں۔ اسمارٹ فارم: مٹی کا سینسر (perception) → گیٹ وے/نیٹ ورک → پلیٹ فارم فیصلہ کرتا ہے (processing) → پمپ ایکچویٹر چلتا ہے۔</div>
+  </article>
+
+  <div class="card"><b>📝 Exam questions (Topic 4)</b>
+    <details><summary>Explain the three-layer IoT architecture with an example.</summary>Perception layer: sensors/RFID/cameras collect data (temperature sensor). Network layer: transfers it (Wi-Fi, Bluetooth, cellular). Application layer: gives services to the user (smart home app showing room temperature).</details>
+    <details><summary>Explain the four-layer architecture and compare it with the three-layer model.</summary>Perception, Network/Transport, Processing/Middleware, Application. The key difference is that processing is a separate layer in the four-layer model, giving more detail on where data is stored and analysed.</details>
+    <details><summary>Describe the five-layer architecture. What does the business layer do?</summary>Perception, Transport, Processing, Application, Business. The business layer manages the whole IoT system: business plans, privacy, security and how data is used.</details>
+    <details><summary>Differentiate between the three-layer model and the three-tier model.</summary>Three-layer: Perception, Network, Application, for understanding basics. Three-tier: Device, Gateway, Cloud, for real projects needing local processing and central storage.</details>
+    <details><summary>Trace a smart-farm example through the layers.</summary>Soil sensor (perception) → gateway/wireless link (network) → platform checks moisture (processing) → farmer sees alert or pump starts (application).</details></div>
+</section>
+<!-- ============================ TOPIC 5 ============================ -->
+<section class="page" id="c5">
+  <h1>Computing models and SaaS</h1>
+  <p>Where IoT data is processed (device, edge, fog, cloud) and how cloud services are sold (SaaS, PaaS, IaaS).</p>
+
+  <article class="topic" data-id="c5-1" data-title="What is a computing model?">
+    <h3>What is a computing model?</h3>
+    <div class="short">A computing model says <b>where data is processed</b> and where the computing resources are: on the device, near it, in between, or far away in the cloud.</div>
+    <h4>Why does it matter?</h4>
+    <p>IoT systems choose a model according to <b>speed, cost, internet access, privacy and processing needs</b>. A car must decide in milliseconds; a monthly energy report can wait.</p>
+    <div class="fig"><p class="cap">Figure: from the sensor to the cloud</p>
+      <div class="flow"><div class="nd c-a"><span class="ic">🌡️</span><b>Device / Mist</b><small>at the sensor: tiny decisions</small></div><div class="ar">→</div><div class="nd c-b"><span class="ic">📷</span><b>Edge</b><small>near the device: very low delay</small></div><div class="ar">→</div><div class="nd c-c"><span class="ic">🛜</span><b>Fog</b><small>gateway / local server: many devices</small></div><div class="ar">→</div><div class="nd c-e"><span class="ic">☁️</span><b>Cloud</b><small>remote data centre</small></div></div>
+      <div class="axis"></div><div class="axis-l"><span>◀ closer · faster · less power</span><span>farther · slower · unlimited power ▶</span></div>
+      <p class="note">Latency (delay) grows from left to right; so do storage and processing power.</p></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>کمپیوٹنگ ماڈل بتاتا ہے کہ ڈیٹا کہاں پروسیس ہوگا: ڈیوائس پر، اس کے قریب (edge)، درمیان میں (fog)، یا دور کلاؤڈ میں۔ جتنا ڈیٹا کے قریب، اتنی تیز رفتار؛ جتنا دور، اتنی زیادہ پاور اور اسٹوریج۔</div>
+  </article>
+
+  <article class="topic" data-id="c5-2" data-title="Cloud computing">
+    <h3>Cloud computing</h3>
+    <div class="short">Cloud computing gives <b>storage, processing power and software over the internet</b> from remote data centres.</div>
+    <h4>Definition</h4>
+    <p>Computing resources (servers, storage, databases, software) are provided <b>over a network, usually the internet</b>. An organisation uses a provider's services instead of owning all the infrastructure. Data is processed and stored in <b>remote data centres</b> (for example AWS, Azure, Google Cloud).</p>
+    <h4>The cloud as a “remote brain”</h4>
+    <ul><li><b>Storage:</b> keeps sensor data records.</li><li><b>Processing:</b> analytics and AI/ML models.</li><li><b>Device management:</b> updates, monitoring and control.</li><li><b>Remote access:</b> phone app controls devices from anywhere.</li></ul>
+    <h4>Cloud server</h4>
+    <p>A computer on the internet where IoT data is stored. The device sends data → the cloud saves and processes it → results are sent to your app.</p>
+    <h4>Why use it?</h4>
+    <ol><li>Stores <b>big data</b>.</li><li>Works <b>24/7</b>.</li><li>You can see data <b>from anywhere</b>.</li></ol>
+    <div class="compare"><div><h5>✅ Advantages</h5><ul><li>Unlimited storage and power</li><li>Powerful analytics</li><li>Supports many IoT devices</li><li>Best for <b>big data and long-term storage</b></li></ul></div><div><h5>⚠️ Disadvantages</h5><ul><li><b>Latency</b> (delay) is higher</li><li>Depends on the internet</li><li>Data security depends on the provider</li><li>Ongoing cost (pay as you go)</li></ul></div></div>
+    <p><b>Example:</b> a smart city sends parking-sensor data to a cloud platform that stores data from many areas and creates reports.</p>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>کلاؤڈ کمپیوٹنگ میں ڈیٹا دور ڈیٹا سینٹر میں محفوظ اور پروسیس ہوتا ہے (AWS، Azure، Google Cloud)۔ فائدے: لامحدود اسٹوریج اور پاور، کہیں سے بھی رسائی۔ نقصان: تاخیر (latency) زیادہ اور انٹرنیٹ پر انحصار۔</div>
+  </article>
+
+  <article class="topic" data-id="c5-3" data-title="Device, mist and edge computing">
+    <h3>Device, mist and edge computing</h3>
+    <div class="short">Edge computing processes data <b>close to where it is created</b> so decisions are fast and less data goes to the cloud.</div>
+    <h4>Device computing</h4>
+    <p>Everything happens <b>inside the device</b> only. <i>Example: phone face unlock.</i></p>
+    <h4>Mist computing</h4>
+    <p>Very small-scale processing <b>at or right next to the sensor</b>, often on a tiny microcontroller. <i>Example: a sensor checks if a temperature limit is crossed and only sends an alert.</i></p>
+    <h4>Edge computing</h4>
+    <p>Processing close to the data source (in the device or on a nearby computer) instead of sending everything to a distant cloud. <i>Example: a security camera detects a person locally and sends an alert at once instead of uploading every video frame.</i></p>
+    <div class="compare"><div><h5>✅ Advantages</h5><ul><li>Low latency (fast response)</li><li>Saves internet bandwidth</li><li>Data stays local</li><li>Works with weak internet</li><li>Best for <b>real-time decisions</b></li></ul></div><div><h5>⚠️ Disadvantages</h5><ul><li>Limited resources (storage, power)</li><li>Hard to run big analytics</li></ul></div></div>
+    <p><b>Example:</b> a self-driving car must brake instantly, so it decides on board and cannot wait for the cloud.</p>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>ایج کمپیوٹنگ میں ڈیٹا ڈیوائس کے قریب پروسیس ہوتا ہے، اس لیے فیصلہ فوراً ہوتا ہے اور انٹرنیٹ کم لگتا ہے (سیلف ڈرائیونگ کار)۔ کمزوری: وسائل محدود۔ مسٹ اس سے بھی چھوٹی سطح ہے، سینسر کے بالکل ساتھ۔</div>
+  </article>
+
+  <article class="topic" data-id="c5-4" data-title="Fog computing">
+    <h3>Fog computing</h3>
+    <div class="short">Fog sits <b>between edge and cloud</b>: a local server or gateway handles many devices, then sends only important data on.</div>
+    <h4>What is fog computing?</h4>
+    <p>Computing resources placed <b>between the IoT devices and the central cloud</b>, in a local gateway, router or nearby server. It handles <b>many devices</b> at once, does <b>local filtering</b>, and forwards only selected data to the cloud. The idea was introduced by <b>Cisco</b>.</p>
+    <h4>Why was fog introduced?</h4>
+    <p>It gives <b>more power than edge</b> devices and <b>less latency than the cloud</b>.</p>
+    <h4>Advantages</h4>
+    <ul><li>Reduces the cloud workload.</li><li>Faster data processing than cloud.</li><li>Supports local decision-making.</li></ul>
+    <p><b>Example:</b> a smart factory uses a local gateway or industrial server to check readings from many machines and sends only summaries to the cloud. <b>Smart building:</b> one system handles the whole building.</p>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>فاگ کمپیوٹنگ ایج اور کلاؤڈ کے بیچ کی تہہ ہے (لوکل سرور اور رَاؤٹر)۔ یہ ایج سے زیادہ طاقت اور کلاؤڈ سے کم تاخیر دیتی ہے۔ اسے سسکو (Cisco) نے متعارف کرایا۔ مثال: فیکٹری یا پوری بلڈنگ کا ایک مقامی سسٹم۔</div>
+  </article>
+
+  <article class="topic" data-id="c5-5" data-title="Cloud vs Fog vs Edge">
+    <h3>Cloud vs Fog vs Edge</h3>
+    <div class="short">Edge = <b>fastest, smallest</b>. Fog = <b>middle</b>. Cloud = <b>biggest, slowest</b>.</div>
+    <div class="scroll"><table><tr><th>Point</th><th>Edge</th><th>Fog</th><th>Cloud</th></tr>
+      <tr><td><b>Location</b></td><td>Device / sensor side</td><td>Local network (gateway, router)</td><td>Remote data centre</td></tr>
+      <tr><td><b>Latency</b></td><td>Lowest (very low)</td><td>Medium</td><td>Highest</td></tr>
+      <tr><td><b>Processing power</b></td><td>Low</td><td>Medium</td><td>Very high</td></tr>
+      <tr><td><b>Storage</b></td><td>Limited</td><td>Medium</td><td>Unlimited</td></tr>
+      <tr><td><b>Bandwidth use</b></td><td>Least</td><td>Less</td><td>Most</td></tr>
+      <tr><td><b>Cost</b></td><td>Hardware per device</td><td>Medium</td><td>Pay as you go</td></tr>
+      <tr><td><b>Security</b></td><td>Data stays local</td><td>Local control</td><td>Depends on provider</td></tr>
+      <tr><td><b>Internet needed</b></td><td>Not needed or very little</td><td>Little</td><td>Essential</td></tr>
+      <tr><td><b>Best for</b></td><td>Real-time decisions</td><td>Local analytics</td><td>Big data, long-term storage</td></tr>
+      <tr><td><b>Example</b></td><td>Smart sensor, self-driving car</td><td>IoT gateway, smart factory</td><td>Cloud storage, AWS / Azure / Google Cloud</td></tr></table></div>
+    <h4>Mist, edge, fog, cloud: one study model</h4>
+    <p>Mist is closest to the sensor, edge is near the device, fog is an intermediate local layer, and cloud is remote. Edge and fog are sometimes described differently by different sources, so follow your lecturer's wording.</p>
+    <div class="key">Quick rule: <b>need an answer in milliseconds → edge · many local devices → fog · big data and history → cloud.</b></div>
+    <div class="trybox"><b>🔬 Try it: pick a scenario, change the data size and internet speed, and see which model wins.</b><button class="b" data-lab="compute">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>ایج: ڈیوائس کے پاس، سب سے کم تاخیر، کم پاور۔ فاگ: لوکل نیٹ ورک میں، درمیانی۔ کلاؤڈ: دور ڈیٹا سینٹر، لامحدود پاور اور اسٹوریج مگر سب سے زیادہ تاخیر اور انٹرنیٹ لازمی۔</div>
+  </article>
+
+  <article class="topic" data-id="c5-6" data-title="SaaS: Software as a Service">
+    <h3>SaaS: Software as a Service</h3>
+    <div class="short">SaaS is <b>ready-to-use software over the internet</b>. The provider looks after the servers and the software; you just use it.</div>
+    <h4>Definition</h4>
+    <p>A cloud service model where users access <b>ready-to-use software</b> over the internet, usually through a browser or app. The provider manages the software and the underlying infrastructure. You do not install or maintain the system yourself.</p>
+    <h4>Features</h4>
+    <ul><li>Ready-to-use applications.</li><li>Accessible through the internet.</li><li>No need to manage servers.</li><li>Usually subscription-based.</li></ul>
+    <h4>Examples</h4>
+    <ul><li><b>Gmail</b> (use email in a browser without managing servers).</li><li><b>Google Docs, Microsoft 365</b> (online productivity).</li><li><b>Salesforce</b> (customer relationship management), <b>Dropbox</b> (file sync).</li></ul>
+    <h4>SaaS with IoT</h4>
+    <p>An IoT platform may be offered as a service. A business connects its devices and uses <b>online dashboards, alerts and reports</b> without building the software.</p>
+    <p><b>Example:</b> a company installs temperature sensors in storage rooms. Staff use a subscription dashboard to see temperatures and get alerts, without building their own cloud platform.</p>
+    <div class="compare"><div><h5>✅ Benefits</h5><ul><li>Access from anywhere</li><li>Provider handles updates and maintenance</li><li>No servers to manage</li><li>Can scale with business needs</li></ul></div><div><h5>⚠️ Limitations</h5><ul><li>Usually needs internet access</li><li>Less control over the provider's system</li><li>Subscription costs add up</li><li>Privacy, security and vendor dependence</li></ul></div></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>SaaS میں بنا بنایا سافٹ ویئر انٹرنیٹ پر ملتا ہے (Gmail، Google Docs، Microsoft 365)۔ سرور اور اپ ڈیٹ کی ذمہ داری کمپنی کی ہے، آپ صرف سبسکرپشن دے کر استعمال کرتے ہیں۔ نقصان: انٹرنیٹ ضروری اور کنٹرول کم۔</div>
+  </article>
+
+  <article class="topic" data-id="c5-7" data-title="PaaS and IaaS, and the three compared">
+    <h3>PaaS and IaaS, and the three compared</h3>
+    <div class="short"><b>IaaS = rent the infrastructure · PaaS = rent a platform to build on · SaaS = use the finished software.</b></div>
+    <h4>IaaS: Infrastructure as a Service</h4>
+    <p>Virtual computing resources over the internet: <b>virtual machines, storage and networking</b>. You control the operating system and applications. Flexible and scalable. <i>Examples: Amazon EC2, Azure Virtual Machines, Google Compute Engine. A company rents virtual servers from AWS instead of buying physical ones.</i></p>
+    <h4>PaaS: Platform as a Service</h4>
+    <p>A platform and tools for developers to <b>build, test and deploy</b> applications. The provider manages servers and infrastructure; developers focus on code. <i>Examples: Google App Engine, Azure App Service, Heroku.</i></p>
+    <h4>Who manages what?</h4>
+    <div class="fig"><p class="cap">Figure: your job vs the provider's job</p>
+      <div class="scroll"><div class="mng"><div class="h"></div><div class="h">On-premises</div><div class="h">IaaS</div><div class="h">PaaS</div><div class="h">SaaS</div><div class="r">Applications</div><div class="you">You</div><div class="you">You</div><div class="you">You</div><div class="prov">Provider</div><div class="r">Data</div><div class="you">You</div><div class="you">You</div><div class="you">You</div><div class="prov">Provider</div><div class="r">Runtime and middleware</div><div class="you">You</div><div class="you">You</div><div class="prov">Provider</div><div class="prov">Provider</div><div class="r">Operating system</div><div class="you">You</div><div class="you">You</div><div class="prov">Provider</div><div class="prov">Provider</div><div class="r">Servers and virtualisation</div><div class="you">You</div><div class="prov">Provider</div><div class="prov">Provider</div><div class="prov">Provider</div><div class="r">Storage</div><div class="you">You</div><div class="prov">Provider</div><div class="prov">Provider</div><div class="prov">Provider</div><div class="r">Networking</div><div class="you">You</div><div class="prov">Provider</div><div class="prov">Provider</div><div class="prov">Provider</div></div></div>
+      <div class="legend"><span><i style="background:#fff3dd;border-color:#d08a12"></i>You manage</span><span><i style="background:#e7f6ec;border-color:#2f9e5b"></i>Provider manages</span></div></div>
+    <h4>Comparison</h4>
+    <div class="scroll"><table><tr><th></th><th>SaaS</th><th>PaaS</th><th>IaaS</th></tr>
+      <tr><td><b>Provides</b></td><td>Ready-made software</td><td>Development platform</td><td>Virtual infrastructure</td></tr>
+      <tr><td><b>Used by</b></td><td>End users</td><td>Developers</td><td>IT administrators and developers</td></tr>
+      <tr><td><b>Control</b></td><td>Least (no infrastructure management)</td><td>Medium (apps and data)</td><td>Most (OS and apps)</td></tr>
+      <tr><td><b>Example</b></td><td>Gmail</td><td>Google App Engine</td><td>Amazon EC2</td></tr></table></div>
+    <div class="key">Memory trick: <b>I</b>aaS = <b>I</b> rent the <b>I</b>nfrastructure · <b>P</b>aaS = I <b>P</b>ush my code to a <b>P</b>latform · <b>S</b>aaS = I just <b>S</b>ign in and use the <b>S</b>oftware.</div>
+    <div class="trybox"><b>🔬 Try it: slide between on-premises, IaaS, PaaS and SaaS and see who manages what, then classify real services.</b><button class="b" data-lab="cloudstack">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>IaaS میں آپ ورچوئل سرور/اسٹوریج کرائے پر لیتے ہیں اور OS آپ سنبھالتے ہیں (Amazon EC2)۔ PaaS میں ڈیولپرز کو کوڈ لکھنے کا پلیٹ فارم ملتا ہے (Google App Engine)۔ SaaS میں تیار سافٹ ویئر ملتا ہے (Gmail)۔ کنٹرول: IaaS سب سے زیادہ، SaaS سب سے کم۔</div>
+  </article>
+
+  <div class="card"><b>📝 Exam questions (Topic 5)</b>
+    <details><summary>Define cloud computing and edge computing.</summary>Cloud computing provides storage, processing and software over the internet from remote data centres. Edge computing processes data near where it is generated instead of sending everything to a distant cloud.</details>
+    <details><summary>Compare cloud, fog, edge and mist computing in IoT.</summary>Cloud: remote data centre, highest latency, unlimited power. Fog: intermediate local layer such as a gateway, medium latency. Edge: near the data source, very low latency. Mist: at or extremely close to the sensor, tiny quick decisions.</details>
+    <details><summary>What is SaaS? Give two examples.</summary>SaaS is a cloud model giving ready-to-use software over the internet; the provider manages the software and infrastructure. Examples: Gmail, Google Docs, Microsoft 365, Salesforce.</details>
+    <details><summary>Differentiate between SaaS, PaaS and IaaS.</summary>SaaS gives ready software to end users (Gmail); PaaS gives developers a platform to build and deploy apps (Google App Engine); IaaS gives virtual servers, storage and networking with more control (Amazon EC2).</details>
+    <details><summary>Why is edge computing used for a self-driving car?</summary>Braking decisions must be made in milliseconds. Edge processing has the lowest latency and does not depend on the internet, so it is the right choice.</details>
+    <details><summary>How can SaaS be used with IoT?</summary>A business uses a subscription IoT platform with online dashboards, alerts and reports for its sensors without building the cloud software itself.</details></div>
+</section>
+<!-- ============================ TOPIC 6 ============================ -->
+<section class="page" id="c6">
+  <h1>Networking in IoT</h1>
+  <p>How devices talk to each other: network types, switching, wireless technologies, devices, protocols (MQTT) and security.</p>
+
+  <article class="topic" data-id="c6-1" data-title="Network basics and sizes: PAN to WAN">
+    <h3>Network basics and sizes: PAN to WAN</h3>
+    <div class="short">A network connects devices so they can exchange data. Sizes grow like this: <b>PAN &lt; LAN &lt; MAN &lt; WAN</b>.</div>
+    <h4>What is a network?</h4>
+    <p>A group of connected devices that <b>exchange data</b>. IoT networks may be short-range, local, wide-area, wired or wireless. The best choice depends on <b>distance, speed, power use, cost, reliability and security</b>.</p>
+    <div class="fig"><p class="cap">Figure: network sizes (tap a ring in the Network lab for details)</p>
+      <svg class="rings" viewBox="0 0 400 400" role="img" aria-label="PAN inside LAN inside MAN inside WAN">
+        <circle cx="200" cy="200" r="192" fill="#e6f1fc" stroke="#2f7fd0" stroke-width="3"/><circle cx="200" cy="200" r="145" fill="#ece9fb" stroke="#6a5acd" stroke-width="3"/><circle cx="200" cy="200" r="98" fill="#fff3dd" stroke="#d08a12" stroke-width="3"/><circle cx="200" cy="200" r="50" fill="#e7f6ec" stroke="#2f9e5b" stroke-width="3"/>
+        <text x="200" y="198" text-anchor="middle" font-size="24" font-weight="800" style="fill:#14301f">PAN</text><text x="200" y="218" text-anchor="middle" font-size="14" style="fill:#14301f">1–10 m</text>
+        <text x="200" y="140" text-anchor="middle" font-size="22" font-weight="800" style="fill:#3d2a05">LAN</text><text x="200" y="157" text-anchor="middle" font-size="13" style="fill:#3d2a05">home · office</text>
+        <text x="200" y="86" text-anchor="middle" font-size="22" font-weight="800" style="fill:#201a4a">MAN</text><text x="200" y="104" text-anchor="middle" font-size="14" style="fill:#201a4a">a whole city</text>
+        <text x="200" y="38" text-anchor="middle" font-size="22" font-weight="800" style="fill:#0f2a45">WAN</text><text x="200" y="56" text-anchor="middle" font-size="14" style="fill:#0f2a45">countries · internet</text></svg></div>
+    <div class="key">Viva trick: <b>PAN &lt; LAN &lt; MAN &lt; WAN</b> (smallest to largest). The internet is the biggest WAN.</div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>نیٹ ورک ڈیوائسز کو جوڑتا ہے تاکہ ڈیٹا کا تبادلہ ہو۔ سائز کی ترتیب: PAN (ایک شخص، 1 تا 10 میٹر) < LAN (گھر/دفتر) < MAN (پورا شہر) < WAN (ملک/براعظم)۔ انٹرنیٹ سب سے بڑا WAN ہے۔</div>
+  </article>
+
+  <article class="topic" data-id="c6-2" data-title="Network types in detail">
+    <h3>Network types in detail</h3>
+    <div class="short">PAN, LAN, WLAN, CAN, MAN, WAN, SAN, VPN and special IoT networks: <b>what each covers and an IoT example.</b></div>
+    <div class="scroll"><table><tr><th>Network</th><th>Full name and idea</th><th>IoT example</th></tr>
+      <tr><td><b>PAN</b></td><td>Personal Area Network: very short range around one person, about 1 to 10 m (Bluetooth, AirDrop)</td><td>Smart watch ↔ phone via Bluetooth</td></tr>
+      <tr><td><b>LAN</b></td><td>Local Area Network: home, office, school or lab, connected by a router or switch</td><td>Smart cameras on a home router</td></tr>
+      <tr><td><b>WLAN</b></td><td>Wireless LAN: the wireless version of LAN, commonly Wi-Fi</td><td>Smart plugs on Wi-Fi</td></tr>
+      <tr><td><b>CAN</b></td><td>Campus Area Network: several LANs together, like a university campus or corporate park</td><td>Campus-wide smart lighting</td></tr>
+      <tr><td><b>MAN</b></td><td>Metropolitan Area Network: bigger than LAN, smaller than WAN; covers a whole city (cable TV, city-wide ISP network)</td><td>City CCTV network</td></tr>
+      <tr><td><b>WAN</b></td><td>Wide Area Network: countries and continents; the internet itself is the biggest WAN (4G/5G)</td><td>Company monitoring devices in many cities</td></tr>
+      <tr><td><b>SAN</b></td><td>Storage Area Network: dedicated high-speed network for servers' storage; used in data centres</td><td>Storage behind a cloud platform</td></tr>
+      <tr><td><b>VPN</b></td><td>Virtual Private Network: an encrypted private tunnel over a public network</td><td>Engineer securely reaching factory devices remotely</td></tr>
+      <tr><td><b>IoT special networks (LPWAN)</b></td><td>Made for IoT: low power, long range (LoRa, NB-IoT, Zigbee)</td><td>Remote farm sensors</td></tr></table></div>
+    <div class="key">Full order from the notes: <b>PAN → LAN → CAN → MAN → WAN</b>.</div>
+    <div class="trybox"><b>🔬 Try it: tap each ring in the Network lab to see its range and examples.</b><button class="b" data-lab="network">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>PAN (بلوٹوتھ، ایک شخص)، LAN (گھر/دفتر)، WLAN (وائرلیس LAN یعنی Wi-Fi)، CAN (یونیورسٹی کیمپس)، MAN (پورا شہر)، WAN (ملک ملک، انٹرنیٹ)، SAN (سرورز کے لیے اسٹوریج نیٹ ورک)، VPN (عوامی نیٹ ورک پر خفیہ نجی سرنگ)۔</div>
+  </article>
+
+  <article class="topic" data-id="c6-3" data-title="Circuit switching vs packet switching">
+    <h3>Circuit switching vs packet switching</h3>
+    <div class="short">Circuit switching reserves <b>one dedicated path</b>; packet switching sends <b>small packets by different routes</b>. The internet uses packet switching (TCP/IP).</div>
+    <div class="compare"><div><h5>📞 Circuit switching</h5><ul><li>A <b>dedicated path</b> is created before communication starts.</li><li>The path stays reserved for the <b>whole call</b>.</li><li>Cost is <b>high</b>.</li><li>Example: old landline telephone.</li></ul></div>
+    <div><h5>📦 Packet switching</h5><ul><li>Data is broken into <b>small packets</b>.</li><li>Each packet can take a <b>different route</b>.</li><li>The path is <b>shared</b>; cost is <b>low</b>.</li><li>Example: the internet, <b>TCP/IP</b>.</li></ul></div></div>
+    <div class="scroll"><table><tr><th></th><th>Circuit switching</th><th>Packet switching</th></tr><tr><td><b>Path</b></td><td>Dedicated, reserved</td><td>Shared, packets may differ</td></tr><tr><td><b>Cost</b></td><td>High</td><td>Low</td></tr><tr><td><b>Example</b></td><td>Landline telephone</td><td>Internet (TCP/IP)</td></tr></table></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>سرکٹ سوئچنگ میں پوری کال کے لیے ایک مخصوص راستہ مختص رہتا ہے (پرانا لینڈ لائن فون، لاگت زیادہ)۔ پیکٹ سوئچنگ میں ڈیٹا چھوٹے پیکٹوں میں ٹوٹتا ہے اور ہر پیکٹ الگ راستے سے جا سکتا ہے (انٹرنیٹ، TCP/IP، لاگت کم)۔</div>
+  </article>
+
+  <article class="topic" data-id="c6-4" data-title="IoT communication technologies and Wi-Fi security">
+    <h3>IoT communication technologies and Wi-Fi security</h3>
+    <div class="short">Choose by <b>range, power and data rate</b>: Wi-Fi (fast), BLE and Zigbee (low power, short), LoRaWAN (long range, slow), cellular (wide area).</div>
+    <div class="scroll"><table><tr><th>Technology</th><th>Strengths</th><th>Common use</th></tr>
+      <tr><td><b>Wi-Fi</b></td><td>Good data rate, available everywhere; higher power use</td><td>Cameras, smart appliances</td></tr>
+      <tr><td><b>Bluetooth Low Energy (BLE)</b></td><td>Low power, short range</td><td>Wearables, nearby sensors</td></tr>
+      <tr><td><b>Zigbee</b></td><td>Low-power mesh networking, good for groups of devices</td><td>Smart lighting, home sensors</td></tr>
+      <tr><td><b>Z-Wave</b></td><td>Low-power wireless for home automation</td><td>Smart locks and sensors</td></tr>
+      <tr><td><b>LoRaWAN</b></td><td>Long range, low power, low data rate</td><td>Agriculture, remote sensors</td></tr>
+      <tr><td><b>Cellular (4G/5G, LTE-M, NB-IoT)</b></td><td>Wide-area coverage; power varies</td><td>Tracking, meters, remote monitoring</td></tr>
+      <tr><td><b>Ethernet</b></td><td>Wired, stable</td><td>Industrial controllers, fixed equipment</td></tr>
+      <tr><td><b>NFC / RFID</b></td><td>Very short range identification</td><td>Contactless payment, tags</td></tr></table></div>
+    <h4>Wi-Fi standard and its security</h4>
+    <ul><li>Wi-Fi standard: <b>IEEE 802.11</b>.</li><li>Security history: <b>WEP</b> (broken, do not use) → <b>WPA</b> → <b>WPA2</b> → <b>WPA3</b> (newest and strongest).</li></ul>
+    <div class="key">Wi-Fi security order: WEP (broken) → WPA → WPA2 → WPA3.</div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>Wi-Fi تیز ہے مگر زیادہ پاور لیتا ہے؛ BLE اور Zigbee کم پاور اور مختصر فاصلہ؛ LoRaWAN لمبا فاصلہ مگر سست رفتار؛ سیلولر (4G/5G) وسیع علاقہ۔ Wi-Fi کا معیار IEEE 802.11 ہے؛ سیکیورٹی: WEP (ٹوٹا ہوا) → WPA → WPA2 → WPA3۔</div>
+  </article>
+
+  <article class="topic" data-id="c6-5" data-title="Network devices">
+    <h3>Network devices</h3>
+    <div class="short">Router connects networks, switch connects devices in a LAN, access point gives Wi-Fi, gateway links different protocols, modem links to the internet provider.</div>
+    <div class="pts">
+      <div class="pt"><span class="n">1</span><div><b>Router</b><p>Connects <b>different networks</b> and forwards data between them.</p></div></div>
+      <div class="pt"><span class="n">2</span><div><b>Switch</b><p>Connects devices <b>inside a local wired network</b>.</p></div></div>
+      <div class="pt"><span class="n">3</span><div><b>Access point</b><p>Lets <b>wireless devices</b> join a network.</p></div></div>
+      <div class="pt"><span class="n">4</span><div><b>Gateway</b><p>Connects different <b>device networks or protocols</b> and may filter or process data.</p></div></div>
+      <div class="pt"><span class="n">5</span><div><b>Modem</b><p>Connects a network to an <b>internet service provider</b> using its access technology.</p></div></div></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>راؤٹر مختلف نیٹ ورکس کو جوڑتا ہے؛ سوئچ لوکل وائرڈ نیٹ ورک کے اندر ڈیوائسز کو؛ ایکسس پوائنٹ وائرلیس ڈیوائسز کو؛ گیٹ وے مختلف پروٹوکول والے نیٹ ورکس کو؛ اور موڈیم انٹرنیٹ فراہم کنندہ سے۔</div>
+  </article>
+
+  <article class="topic" data-id="c6-6" data-title="Protocols and MQTT">
+    <h3>Protocols and MQTT</h3>
+    <div class="short">A protocol is a <b>set of rules for communication</b>. MQTT is the lightweight <b>publish/subscribe</b> protocol made for small IoT devices.</div>
+    <h4>Common protocols</h4>
+    <div class="scroll"><table><tr><th>Protocol</th><th>Purpose in simple words</th></tr>
+      <tr><td><b>IP</b></td><td>Addressing and routing so packets travel between networks</td></tr>
+      <tr><td><b>TCP</b></td><td>Reliable, ordered delivery between applications</td></tr>
+      <tr><td><b>UDP</b></td><td>Lighter transport without TCP's delivery guarantees</td></tr>
+      <tr><td><b>HTTP / HTTPS</b></td><td>Web communication; HTTPS adds encryption using TLS</td></tr>
+      <tr><td><b>MQTT</b></td><td>Lightweight publish/subscribe messaging for constrained IoT devices</td></tr>
+      <tr><td><b>CoAP</b></td><td>Lightweight web-transfer protocol for constrained devices</td></tr>
+      <tr><td><b>DNS</b></td><td>Finds the IP address of a domain name</td></tr>
+      <tr><td><b>TLS</b></td><td>Encryption and authentication for network connections</td></tr></table></div>
+    <h4>MQTT: publish / subscribe</h4>
+    <p>A device <b>publishes</b> a message to a <b>topic</b> on a <b>broker</b>. Other devices or apps that <b>subscribe</b> to that topic receive it. The broker receives and distributes messages (for example <b>Mosquitto</b>).</p>
+    <div class="fig"><p class="cap">Figure: MQTT in one picture</p>
+      <div class="flow"><div class="nd c-a"><span class="ic">🌡️</span><b>Publisher</b><small>sensor sends “29°C”</small></div><div class="ar">→</div><div class="nd c-b"><span class="ic">📮</span><b>Broker</b><small>topic: building/room1/temperature</small></div><div class="ar">→</div><div class="nd c-e"><span class="ic">📱</span><b>Subscriber</b><small>dashboard shows 29°C</small></div></div></div>
+    <div class="key">Example: a sensor publishes <b>29°C</b> to the topic <b>building/room1/temperature</b>. A dashboard that subscribed to that topic displays it.</div>
+    <div class="trybox"><b>🔬 Try it: publish messages and watch the broker deliver them only to matching subscribers.</b><button class="b" data-lab="mqtt">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>پروٹوکول رابطے کے اصولوں کا مجموعہ ہے۔ MQTT ہلکا پھلکا پبلش/سبسکرائب پروٹوکول ہے: سینسر کسی ٹاپک پر پیغام پبلش کرتا ہے، بروکر اسے ان سب تک پہنچاتا ہے جنہوں نے وہ ٹاپک سبسکرائب کیا ہو۔ HTTPS میں TLS کے ذریعے انکرپشن ہوتی ہے۔</div>
+  </article>
+
+  <article class="topic" data-id="c6-7" data-title="How to choose an IoT network">
+    <h3>How to choose an IoT network</h3>
+    <div class="short">Ask six questions: <b>distance, power, data rate, latency, cost and coverage, security and reliability.</b></div>
+    <div class="pts">
+      <div class="pt"><span class="n">1</span><div><b>Distance</b><p>A room, a building, or many kilometres?</p></div></div>
+      <div class="pt"><span class="n">2</span><div><b>Power</b><p>Battery device that must last for years?</p></div></div>
+      <div class="pt"><span class="n">3</span><div><b>Data rate</b><p>Tiny readings or large video files?</p></div></div>
+      <div class="pt"><span class="n">4</span><div><b>Latency</b><p>Does it need to respond immediately?</p></div></div>
+      <div class="pt"><span class="n">5</span><div><b>Cost and coverage</b><p>Are routers, gateways or cellular services available?</p></div></div>
+      <div class="pt"><span class="n">6</span><div><b>Security and reliability</b><p>Can it protect data and keep working when conditions change?</p></div></div></div>
+    <h4>Quick matches</h4>
+    <div class="scroll"><table><tr><th>Situation</th><th>Good choice</th></tr>
+      <tr><td>Smart watch to phone</td><td>Bluetooth Low Energy (PAN)</td></tr><tr><td>Home security cameras (video)</td><td>Wi-Fi</td></tr><tr><td>Farm sensors across many km, battery</td><td>LoRaWAN</td></tr><tr><td>Vehicle tracker on the move</td><td>Cellular 4G/5G, LTE-M</td></tr><tr><td>Factory controller needing stability</td><td>Ethernet</td></tr></table></div>
+    <div class="trybox"><b>🔬 Try it: set distance, battery life and data rate and get a recommended technology.</b><button class="b" data-lab="network">Open the lab</button></div>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>نیٹ ورک چننے کے لیے دیکھیں: فاصلہ، پاور (بیٹری)، ڈیٹا کی مقدار، تاخیر، لاگت اور کوریج، اور سیکیورٹی۔ ویڈیو کیمرا → Wi-Fi؛ گھڑی → Bluetooth؛ کھیتوں کے سینسر → LoRaWAN؛ چلتی گاڑی → سیلولر۔</div>
+  </article>
+
+  <article class="topic" data-id="c6-8" data-title="IoT security and privacy">
+    <h3>IoT security and privacy</h3>
+    <div class="short">Security means protecting <b>devices, networks, apps and data</b> from unauthorised access. Build it in from the design stage.</div>
+    <div class="pts">
+      <div class="pt"><span class="n">1</span><div><b>Authentication</b><p>Check that a device or user is who it claims to be.</p></div></div>
+      <div class="pt"><span class="n">2</span><div><b>Authorisation</b><p>Decide what an authenticated user or device may do.</p></div></div>
+      <div class="pt"><span class="n">3</span><div><b>Encryption</b><p>Protect information so others cannot easily read it (TLS, WPA3).</p></div></div>
+      <div class="pt"><span class="n">4</span><div><b>Secure updates</b><p>Keep device firmware updated to fix weaknesses.</p></div></div>
+      <div class="pt"><span class="n">5</span><div><b>Strong credentials</b><p>Never keep default or easily guessed passwords.</p></div></div>
+      <div class="pt"><span class="n">6</span><div><b>Network separation</b><p>Keep IoT devices apart from sensitive systems where appropriate.</p></div></div>
+      <div class="pt"><span class="n">7</span><div><b>Privacy</b><p>Collect only necessary personal data and control who can access it.</p></div></div></div>
+    <p><b>Example:</b> a smart camera still using its factory password can be taken over. Changing the default password, updating firmware and restricting remote access reduce the risk.</p>
+    <p class="muted">Career note from class: IoT security is a growing career area within cyber security.</p>
+    <div class="ur"><b class="t">اردو میں خلاصہ</b>سیکیورٹی کے اہم نکات: تصدیق، اجازت، انکرپشن، محفوظ اپ ڈیٹس، مضبوط پاس ورڈ، نیٹ ورک کی علیحدگی اور پرائیویسی۔ فیکٹری ڈیفالٹ پاس ورڈ والا کیمرا سب سے آسان ہدف ہوتا ہے۔</div>
+  </article>
+
+  <div class="card"><b>📝 Exam questions (Topic 6)</b>
+    <details><summary>Differentiate between LAN and WAN.</summary>LAN covers a small area like a home, office or school (router/switch, Wi-Fi). WAN covers countries and continents; the internet is the biggest WAN (4G/5G).</details>
+    <details><summary>Explain common IoT networks and communication technologies.</summary>PAN/LAN/WLAN/CAN/MAN/WAN by size; Wi-Fi (fast), BLE (low power short range), Zigbee/Z-Wave (home automation), LoRaWAN (long range low power), cellular (wide area), Ethernet (wired).</details>
+    <details><summary>Differentiate between circuit switching and packet switching.</summary>Circuit: dedicated path for the whole call, high cost (landline). Packet: data split into packets over shared paths, different routes, low cost (internet, TCP/IP).</details>
+    <details><summary>What is MQTT? Explain with an example.</summary>A lightweight publish/subscribe protocol. A sensor publishes 29°C to building/room1/temperature on a broker; a dashboard subscribed to that topic receives and displays it.</details>
+    <details><summary>How do you choose a network for an IoT system?</summary>Consider distance, power, data rate, latency, cost and coverage, and security and reliability.</details>
+    <details><summary>Discuss security concerns in IoT.</summary>Authentication, authorisation, encryption, secure updates, strong credentials, network separation and privacy. Example: change default passwords on cameras.</details></div>
+</section>
+
+<!-- ============================ LABS ============================ -->
+<section class="page" id="labs">
+  <h1>🔬 Interactive Labs</h1>
+  <p class="muted">Learn by doing: move the sliders, tap the parts and watch what happens. Each lab has a goal at the top.</p>
+  <div class="lab-menu" id="labMenu"></div>
+  <div id="labBox"></div>
+</section>
+
+<!-- ============================ SCENARIOS ============================ -->
+<section class="page" id="scenarios">
+  <h1>🧩 Scenarios</h1>
+  <div id="scBox"></div>
+</section>
+
+<!-- ============================ QUIZ ============================ -->
+<section class="page" id="quiz">
+  <h1>Practice Quiz</h1>
+  <p class="muted">Pick a mode, then answer. Practice modes explain each answer straight away. The mock exam explains only after you submit.</p>
+  <div class="card">
+    <div class="row">
+      <div><label for="qMode">Mode</label><select id="qMode">
+        <option value="quick">Quick Quiz</option><option value="scenario">Scenario Quiz</option><option value="mixed">Mixed Quiz</option><option value="chapter">Topic Practice</option><option value="mock">Full Mock Exam</option></select></div>
+      <div><label for="qCh">Topic</label><select id="qCh"><option value="all">All topics</option><option value="1">1. Introduction and fundamentals</option><option value="2">2. Characteristics and components</option><option value="3">3. Frameworks and IoT devices</option><option value="4">4. IoT architecture: 3, 4 and 5 layers</option><option value="5">5. Computing models and SaaS</option><option value="6">6. Networking in IoT</option></select></div>
+    </div>
+    <p class="muted" id="qModeNote" style="margin:8px 0"></p>
+    <div class="row">
+      <div><label for="qDiff">Difficulty</label><select id="qDiff"><option value="all">Any</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
+      <div><label for="qWhich">Questions</label><select id="qWhich"><option value="all">All</option><option value="new">Not attempted yet</option><option value="wrong">Previously incorrect</option></select></div>
+      <div><label for="qCount">How many</label><select id="qCount"><option value="10">10</option><option value="20">20</option><option value="all">All available</option></select></div>
+    </div>
+    <div class="btnrow"><button class="b" id="qStart">Start quiz</button></div>
+  </div>
+  <div id="qBox"></div>
+  <div id="qHistory"></div>
+</section>
+
+<!-- ============================ FLASHCARDS ============================ -->
+<section class="page" id="cards">
+  <div class="chips revtabs"><button class="chip on" data-go="cards">🃏 Flashcards &amp; glossary</button><button class="chip" data-go="sheet">📄 Cheat sheet</button></div>
+  <h1>Flashcards &amp; Glossary</h1>
+  <div class="card">
+    <div class="row"><div><label for="fcCh">Topic</label><select id="fcCh"></select></div>
+    <div style="flex:none"><button class="b alt" id="fcShuf">Shuffle</button></div></div>
+    <div class="fc"><div class="fc-in" id="fcCard"></div></div>
+    <p style="text-align:center;color:var(--muted)" id="fcInfo"></p>
+    <div class="fc-btns">
+      <button class="b alt" id="fcPrev">◀ Prev</button>
+      <button class="b" id="fcFlip">Flip</button>
+      <button class="b alt" id="fcNext">Next ▶</button></div>
+    <p style="text-align:center;color:var(--muted)">Tip: tap the card to flip. Say the answer out loud before flipping.</p>
+  </div>
+  <h2>Glossary (search)</h2>
+  <label for="gloSearch">Search a term</label>
+  <input type="text" id="gloSearch" placeholder="e.g. gateway, MQTT, edge, SaaS" style="width:100%;max-width:520px">
+  <div class="scroll"><table id="gloTable"></table></div>
+</section>
+
+<!-- ============================ CHEAT SHEET ============================ -->
+<section class="page sheet" id="sheet">
+  <div class="chips revtabs"><button class="chip" data-go="cards">🃏 Flashcards &amp; glossary</button><button class="chip on" data-go="sheet">📄 Cheat sheet</button></div>
+  <h1>One-Page Cheat Sheet</h1>
+  <button class="b noprint" onclick="printSheet()">🖨️ Print / Save cheat sheet as PDF</button>
+  <div class="grid">
+    <div class="card"><h3>1. Intro and fundamentals</h3><ul>
+      <li>IoT = physical objects + sensors + software + connectivity → collect, share data, act</li>
+      <li>Internet = backbone. Traditional: person → person; IoT: things → things</li>
+      <li>Working: <b>Sense → Connect → Process → Act</b> (observe, collect, decision, action)</li>
+      <li>Data (38°C) → Information (too hot) → Action (cooling on)</li>
+      <li>Ecosystem: sensors → gateway → cloud → processing → app (+ security)</li>
+      <li>Applications: smart home · city · healthcare · agriculture · vehicles · industry · energy</li></ul></div>
+    <div class="card"><h3>2. Characteristics</h3><ul>
+      <li>Connectivity · sensing · intelligence · automation</li>
+      <li>Scalability · interoperability (heterogeneity) · security · remote control</li>
+      <li>Extra: real-time monitoring · unique identity · dynamic · energy awareness</li></ul></div>
+    <div class="card"><h3>2b. Components</h3><ul>
+      <li>Sensors · actuators · connectivity · microcontroller · gateway · cloud/database · application · power</li>
+      <li>Sensor = input (measures). Actuator = output (acts)</li>
+      <li>Microcontroller (Arduino, ESP32) vs single-board computer (Raspberry Pi)</li>
+      <li>PEAS: Performance · Environment · Actuators · Sensors</li></ul></div>
+    <div class="card"><h3>3. Frameworks and devices</h3><ul>
+      <li>Framework = tools + services to build IoT. Architecture = how parts are organised</li>
+      <li>AWS IoT · Azure IoT · ThingsBoard · Node-RED · FIWARE · Arduino · Raspberry Pi</li>
+      <li>Device types: wearables · home · industrial · environmental · transport</li>
+      <li>Class stack: ESP32 + MicroPython/Arduino + MQTT + Node-RED</li></ul></div>
+    <div class="card"><h3>4. Architecture</h3><ul>
+      <li><b>3-layer:</b> Perception · Network · Application (collect · transfer · use)</li>
+      <li><b>4-layer:</b> Perception · Network · Processing (middleware) · Application</li>
+      <li><b>5-layer:</b> Perception · Transport · Processing · Application · Business (P-T-P-A-B)</li>
+      <li>Three-tier (real projects): Device · Gateway · Cloud</li></ul></div>
+    <div class="card"><h3>5. Computing models</h3><ul>
+      <li><b>Edge:</b> near device, lowest latency, limited power (self-driving car)</li>
+      <li><b>Fog:</b> local gateway/server between edge and cloud (Cisco; smart factory)</li>
+      <li><b>Cloud:</b> remote data centre, unlimited storage and power, highest latency, needs internet</li>
+      <li><b>Mist:</b> at the sensor. <b>Device:</b> inside the device (face unlock)</li></ul></div>
+    <div class="card"><h3>5b. SaaS · PaaS · IaaS</h3><ul>
+      <li><b>SaaS:</b> ready software (Gmail, Google Docs, Microsoft 365) for end users</li>
+      <li><b>PaaS:</b> platform to build apps (Google App Engine, Heroku) for developers</li>
+      <li><b>IaaS:</b> virtual servers, storage, networking (Amazon EC2); most control</li></ul></div>
+    <div class="card"><h3>6. Networking</h3><ul>
+      <li><b>PAN &lt; LAN &lt; CAN &lt; MAN &lt; WAN</b>; WLAN = Wi-Fi; SAN = storage; VPN = encrypted tunnel</li>
+      <li>Circuit switching: dedicated path, high cost (landline). Packet switching: packets, shared, low cost (TCP/IP)</li>
+      <li>Wi-Fi (fast) · BLE · Zigbee · Z-Wave · LoRaWAN (long range) · cellular · Ethernet</li>
+      <li>Wi-Fi standard IEEE 802.11; WEP (broken) → WPA → WPA2 → WPA3</li>
+      <li>MQTT = publish/subscribe via a broker (Mosquitto); IP · TCP · UDP · HTTP(S) · CoAP · DNS · TLS</li>
+      <li>Choose network by distance · power · data rate · latency · cost · security</li></ul></div>
+  </div>
+</section>
+
+</main>
+<footer>Internet of Things notes · from the lecture notes, Q&amp;A sheet and class notes</footer>
+
+<script src="js/core.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/quiz-data.js"></script>
+<script src="js/scenario-data.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/quiz-modes.js"></script>
+<script src="js/revise.js"></script>
+<script src="js/labs.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
