@@ -36,8 +36,6 @@ function go(id,topic){
   document.body.classList.toggle("in-scen",id==="scenarios");
   if(id==="scenarios"&&typeof scShow==="function")scShow();
   if(id==="labs"&&typeof labShow==="function")labShow();
-  /* show the PDF inside the page only where the browser can; load it when first opened */
-  if(id==="pdf"){const f=$("#pdfView");if(f&&!f.src&&navigator.pdfViewerEnabled&&matchMedia("(min-width:760px)").matches){f.src=f.dataset.src;f.hidden=false}}
   try{history.replaceState(null,"","#"+id)}catch(e){}
   if(topic){
     const el=document.querySelector(`[data-id="${topic}"]`);

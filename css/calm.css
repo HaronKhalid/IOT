@@ -29,8 +29,8 @@ a.b{text-decoration:none;display:inline-flex;align-items:center}
 .compare>div{background:none}
 .applybox{background:none;border:0;padding:0}
 
-/* PDF reader */
-.pdfview{width:100%;height:80vh;border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fff}
+/* PDF reader: the pages as images, so no browser has to download anything */
+.pdfpages img{display:block;width:100%;height:auto;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:8px}
 
 /* bold words inside a point stay in the sentence */
 .pt p b{display:inline}
