@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/reading.css">
 <link rel="stylesheet" href="css/visuals.css">
+<link rel="stylesheet" href="css/calm.css">
 </head>
 <body>
 <header class="top">
@@ -34,15 +35,9 @@
 <section class="page" id="home">
   <div class="hero">
     <h1>Internet of Things (IoT)</h1>
-    <p>Easy notes with headings, <b>diagrams</b> and Urdu summaries, plus <b>interactive labs</b> where you run IoT simulators, build devices and test your understanding. Use <b>A+</b> at the top to make the text bigger.</p>
-    <button class="b btn-big" id="continueBtn">▶ Start reading</button>
+    <p>Finals notes in easy English with diagrams and Urdu summaries.</p>
+    <div class="btnrow"><button class="b btn-big" id="continueBtn">▶ Start reading</button><button class="b alt btn-big" data-go="pdf">📄 Read as PDF</button></div>
   </div>
-
-  <div class="card"><b>🔬 New: Interactive labs</b>
-    <p style="margin:.4em 0 .8em">Don't just read. Run a smart-home simulator, watch data climb the layers, race edge vs fog vs cloud, publish MQTT messages and build your own IoT device.</p>
-    <button class="b" data-go="labs">Open the Labs</button></div>
-
-  <div id="homeScen"></div>
 
   <h2>📚 Topics</h2>
   <p class="muted">The finals include the mids, so revise both.</p>
@@ -957,7 +952,7 @@
     <h3>Storage of IoT data</h3>
 <div class="short">After preprocessing, <b>clean data is stored</b> for future analysis, usually in the cloud.</div>
 <div class="scroll"><table><tr><th>Name</th><th>What it is</th></tr><tr><td><b>InfluxDB</b></td><td>Time-series database: suited to readings with timestamps</td></tr><tr><td><b>MongoDB</b></td><td>Document (NoSQL) database</td></tr><tr><td><b>AWS IoT Core</b></td><td>Cloud service that receives device data and passes it to storage services</td></tr></table></div>
-<div class="warn">Note: your finals sheet lists AWS IoT Core with the databases. Strictly, it is not a database itself; it forwards data to AWS storage services. If asked, you can write “cloud storage such as InfluxDB, MongoDB or AWS (through AWS IoT Core)”.</div>
+<div class="warn">Note: some notes list AWS IoT Core with the databases. Strictly, it is not a database itself; it forwards data to AWS storage services. If asked, you can write “cloud storage such as InfluxDB, MongoDB or AWS (through AWS IoT Core)”.</div>
 <div class="ur"><b class="t">اردو میں خلاصہ</b>صاف کیا ہوا ڈیٹا مستقبل کے تجزیے کے لیے محفوظ ہوتا ہے: InfluxDB (وقت کے ساتھ ریڈنگز)، MongoDB (NoSQL)، اور AWS IoT Core (ڈیٹا وصول کر کے اسٹوریج تک پہنچاتا ہے)۔</div>
   </article>
 
@@ -965,6 +960,14 @@
     <details><summary>What is data preprocessing?</summary>Cleaning and preparing raw sensor data before storing and analysing it.</details>
     <details><summary>Explain the steps of data preprocessing.</summary>Cleaning (remove wrong, missing, duplicate values), filtering (remove noise), aggregation (many readings into one average), transformation (convert to the required format).</details>
     <details><summary>Where is preprocessed IoT data stored?</summary>In cloud databases such as InfluxDB or MongoDB, or through cloud services such as AWS IoT Core, for future analysis.</details></div>
+</section>
+
+<!-- ============================ PDF ============================ -->
+<section class="page" id="pdf">
+  <h1>📄 Read the notes as PDF</h1>
+  <p class="muted">All finals notes in one file: finals topics (7 to 10) first, then the mids topics (1 to 6). No login needed.</p>
+  <div class="btnrow"><a class="b" href="IoT-Finals-Notes.pdf" target="_blank" rel="noopener">Open the PDF</a><a class="b alt" href="IoT-Finals-Notes.pdf" download>Download</a></div>
+  <iframe id="pdfView" class="pdfview" title="IoT finals notes (PDF)" data-src="IoT-Finals-Notes.pdf" hidden></iframe>
 </section>
 
 <!-- ============================ LABS ============================ -->

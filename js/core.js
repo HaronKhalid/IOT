@@ -12,8 +12,8 @@ const CHAPTERS=[
   ["c1","Introduction and fundamentals"],["c2","Characteristics and components"],["c3","Frameworks and IoT devices"],["c4","IoT architecture: 3, 4 and 5 layers"],["c5","Computing models and SaaS"],["c6","Networking in IoT"],
   ["c7","IoT data processing models"],["c8","Cloud, fog and edge computing"],["c9","Application layer protocols: MQTT and CoAP"],["c10","Data preprocessing and storage"]];
 const MIDS_COUNT=6; /* topics after this one are the finals additions */
-const NAV=[["home","🏠","Home"],["learn","📚","Learn"],["labs","🔬","Labs"],["scenarios","🧩","Scenarios"],["quiz","✍️","Quiz"],["revise","🃏","Revise"]];
-const PAGE_IDS=["home","labs","scenarios","quiz","cards","sheet",...CHAPTERS.map(c=>c[0])];
+const NAV=[["home","🏠","Home"],["learn","📚","Learn"],["pdf","📄","PDF"],["labs","🔬","Labs"],["scenarios","🧩","Scenarios"],["quiz","✍️","Quiz"],["revise","🃏","Revise"]];
+const PAGE_IDS=["home","pdf","labs","scenarios","quiz","cards","sheet",...CHAPTERS.map(c=>c[0])];
 const isChap=id=>/^c\d+$/.test(id);
 
 /* ---------- navigation ---------- */
@@ -36,6 +36,8 @@ function go(id,topic){
   document.body.classList.toggle("in-scen",id==="scenarios");
   if(id==="scenarios"&&typeof scShow==="function")scShow();
   if(id==="labs"&&typeof labShow==="function")labShow();
+  /* show the PDF inside the page only where the browser can; load it when first opened */
+  if(id==="pdf"){const f=$("#pdfView");if(f&&!f.src&&navigator.pdfViewerEnabled&&matchMedia("(min-width:760px)").matches){f.src=f.dataset.src;f.hidden=false}}
   try{history.replaceState(null,"","#"+id)}catch(e){}
   if(topic){
     const el=document.querySelector(`[data-id="${topic}"]`);

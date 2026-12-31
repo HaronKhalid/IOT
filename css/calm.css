@@ -1,0 +1,41 @@
+/* Calm reading layer: fewer boxes and controls, clearer text. Loaded last. */
+main{max-width:760px}
+body{line-height:1.75}
+h1{font-size:1.75rem}
+a.b{text-decoration:none;display:inline-flex;align-items:center}
+
+/* home */
+.hero{background:none;border:0;padding:8px 0 4px}
+.hero .btn-big{width:auto}
+.chap-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.chap-card{min-height:0}
+
+/* lesson pages: no toolbar or second table of contents */
+.toolbar,.toc{display:none}
+.topic{border:0;border-radius:0;background:none;box-shadow:none;border-bottom:1px solid var(--line);overflow:visible}
+.topic h3{font-size:1.3rem;padding-left:0;padding-right:0;background:none}
+.topic .tbody{padding-left:0;padding-right:0;border:0}
+.topic .tbody>*{max-width:100%}
+
+/* one highlight style only: the one-line summary */
+.short{background:none;border:0;border-left:4px solid var(--brand);border-radius:0;padding:2px 0 2px 14px;font-size:1.08em}
+.short::before{content:none}
+.tbody h4{border-left:0;padding-left:0;font-size:1.12rem}
+.key{background:var(--brand-soft);border:0;border-radius:12px}
+.ur{border:0;border-radius:12px}
+.pts{gap:2px}
+.pt{background:none;border:0;padding:6px 0}
+.pt .n{width:28px;height:28px;font-size:.85rem}
+.compare>div{background:none}
+.applybox{background:none;border:0;padding:0}
+
+/* PDF reader */
+.pdfview{width:100%;height:80vh;border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fff}
+
+/* bold words inside a point stay in the sentence */
+.pt p b{display:inline}
+
+/* links styled as buttons */
+a.b{justify-content:center;min-height:46px;padding:8px 18px;border:1px solid var(--brand);border-radius:12px;background:var(--brand);color:#fff;font-weight:700}
+a.b.alt{background:transparent;color:var(--brand)}
+:root[data-theme="dark"] a.b:not(.alt){color:#0d1517}

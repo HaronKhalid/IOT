@@ -16,6 +16,9 @@ The finals cover the mids topics (1 to 6) and the finals topics (7 to 10).
 9. **Application layer protocols (finals):** MQTT, QoS, CoAP
 10. **Data preprocessing and storage (finals):** cleaning, filtering, aggregation, transformation
 
+## PDF
+[IoT-Finals-Notes.pdf](IoT-Finals-Notes.pdf): all finals notes in one file (also on the **PDF** page of the site).
+
 ## Interactive labs
 - **Sense → Act simulator:** smart AC, irrigation, street light, health monitor; break the network, move the decision between cloud and edge
 - **Layer explorer:** send data up and commands down the 3, 4 or 5 layers, then place devices in the right layer
