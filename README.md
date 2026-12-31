@@ -54,7 +54,7 @@ IoT-Notes.pdf         printable notes
 ```
 
 ## Run and deploy
-Open `index.html` in a browser. For GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / root** (site: `https://haronkhalid.github.io/IOT-MIDs/`).
+Open `index.html` in a browser. For GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / root** (site: `https://haronkhalid.github.io/IOT/`).
 
 ## Note
 Layer names differ between books (for example "Network" or "Transport"). Follow your lecturer's names if they differ.
