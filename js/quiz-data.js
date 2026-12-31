@@ -1,6 +1,7 @@
 /* Concept questions. Format: [topic number, question, options, correct index, explanation].
    Topics: 1 Introduction and fundamentals, 2 Characteristics and components, 3 Frameworks and IoT devices,
-           4 IoT architecture (3, 4, 5 layers), 5 Computing models and SaaS, 6 Networking.
+           4 IoT architecture (3, 4, 5 layers), 5 Computing models and SaaS, 6 Networking,
+           finals: 7 Data processing models, 8 Cloud/fog/edge, 9 MQTT and CoAP, 10 Preprocessing and storage.
    mk() places the correct option at a varied position so the answer is not always "A". */
 const mk=(t,q,c,w,e)=>{const i=(q.length*7+c.length*3)%(w.length+1);const o=w.slice();o.splice(i,0,c);return[t,q,o,i,e]};
 const QCODE=[]; /* no code questions in IoT (the quiz engine expects this list) */
@@ -158,5 +159,31 @@ mk(6,"Which provides reliable, ordered delivery between applications?","TCP",["U
 mk(6,"Which lightweight protocol is designed for constrained devices and networks (web-transfer style)?","CoAP",["HTTPS only","SMTP","FTP"],"CoAP = Constrained Application Protocol."),
 mk(6,"Which factors help you choose an IoT network?","Distance, power, data rate, latency, cost and security",["Colour, size and price only","Brand and weight only","Only the logo"],"These determine what technology fits."),
 mk(6,"Why is a camera with a factory-default password a risk?","An attacker can easily guess it and gain access",["It uses too much battery","It cannot connect to Wi-Fi","It becomes a sensor"],"Change default passwords and update firmware."),
-mk(6,"Checking that a device or user is who it claims to be is:","Authentication",["Authorisation","Encryption","Routing"],"Authorisation then decides what they may do.")
+mk(6,"Checking that a device or user is who it claims to be is:","Authentication",["Authorisation","Encryption","Routing"],"Authorisation then decides what they may do."),
+
+/* ---- Finals: topics 7 to 10 (keep appended: saved progress uses question positions) ---- */
+mk(7,"Processing data collected over a whole day, together at night, is:","Batch processing",["Stream processing", "Real-time processing", "Edge actuation"],"Batch = collect first, process together later."),
+mk(7,"Processing data continuously as soon as it arrives is:","Stream processing",["Batch processing", "Data storage", "Data aggregation only"],"Stream processing does not wait for a group."),
+mk(7,"A self-driving car braking to avoid an accident needs:","Real-time processing",["Batch processing", "Weekly reporting", "Offline analysis"],"The response is mandatory within milliseconds."),
+mk(7,"Which model has the highest latency?","Batch",["Stream", "Real-time", "All are equal"],"Batch results come only after collecting the data."),
+mk(7,"A heart-rate sensor alerting as soon as the rate rises is the textbook example of:","Stream processing",["Batch processing", "Data transformation", "Cloud storage"],"Readings are processed continuously as they arrive."),
+mk(8,"Which is a centralised model using remote servers?","Cloud computing",["Fog computing", "Edge computing", "Device identification"],"Cloud stores and processes on powerful remote servers."),
+mk(8,"A local server managing a city's traffic signals is an example of:","Fog computing",["Cloud computing", "Batch storage", "Mist only"],"Fog is the local layer between cloud and devices."),
+mk(8,"A camera detecting a face inside the camera itself is:","Edge computing",["Cloud computing", "Fog computing", "SaaS"],"Edge processes on the device."),
+mk(8,"Order from fastest to slowest response:","Edge → Fog → Cloud",["Cloud → Fog → Edge", "Fog → Cloud → Edge", "Cloud → Edge → Fog"],"Edge is fastest, cloud slowest but most powerful."),
+mk(9,"MQTT stands for:","Message Queuing Telemetry Transport",["Message Query Transfer Technology", "Machine Queue Transport Tool", "Multiple Query Telemetry Transfer"],"A lightweight publish/subscribe protocol."),
+mk(9,"Which MQTT component delivers messages to subscribers?","Broker",["Publisher", "Actuator", "Client-server"],"Publishers and subscribers never talk directly."),
+mk(9,"QoS 0 in MQTT means:","At most once",["At least once", "Exactly once", "Always twice"],"No delivery guarantee; fastest."),
+mk(9,"Which QoS level may deliver duplicate messages?","QoS 1",["QoS 0", "QoS 2", "None of them"],"QoS 1 = at least once."),
+mk(9,"Which QoS level is the most reliable but slowest?","QoS 2",["QoS 0", "QoS 1", "QoS 3"],"QoS 2 = exactly once."),
+mk(9,"The single point of failure in MQTT is the:","Broker",["Subscriber", "Sensor", "Topic name"],"If the broker fails, no messages are delivered."),
+mk(9,"MQTT usually gets its encryption from:","TLS / SSL",["UDP", "The topic name", "QoS 2"],"MQTT has no built-in encryption."),
+mk(9,"CoAP runs on:","UDP",["TCP", "FTP", "SMTP"],"UDP keeps CoAP light and fast."),
+mk(9,"CoAP follows which model?","Client / server (request / response)",["Publish / subscribe through a broker", "Circuit switching", "Batch processing"],"The client requests and the server responds."),
+mk(9,"Which protocol does NOT need a broker?","CoAP",["MQTT", "Both need one", "Neither is a protocol"],"CoAP clients talk to servers directly."),
+mk(10,"Removing wrong, missing or duplicate values is:","Data cleaning",["Data aggregation", "Data transformation", "Data storage"],"Cleaning fixes bad values."),
+mk(10,"Removing noise from data is:","Data filtering",["Data aggregation", "Data transformation", "Encryption"],"Filtering removes noise."),
+mk(10,"Converting many readings into one average is:","Data aggregation",["Data cleaning", "Data filtering", "Identification"],"Aggregation summarises readings."),
+mk(10,"Converting data into a required format is:","Data transformation",["Data filtering", "Data cleaning", "Actuation"],"Transformation changes the format."),
+mk(10,"Which is a time-series database often used for sensor readings?","InfluxDB",["MQTT", "CoAP", "Node-RED"],"InfluxDB stores timestamped data.")
 ];

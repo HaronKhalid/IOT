@@ -13,7 +13,9 @@ const TOPIC_TAGS={"c1-1":"iot-def","c1-2":"iot-flow","c1-3":"fundamentals","c1-4
  "c3-1":"framework","c3-2":"platforms","c3-3":"device-types","c3-4":"boards","c3-5":"mini-project",
  "c4-1":"three-layer","c4-2":"four-layer","c4-3":"five-layer","c4-4":"layer-compare","c4-5":"trace",
  "c5-1":"models","c5-2":"cloud","c5-3":"edge","c5-4":"fog","c5-5":"efc-compare","c5-6":"saas","c5-7":"paas-iaas",
- "c6-1":"net-sizes","c6-2":"net-types","c6-3":"switching","c6-4":"technologies","c6-5":"net-devices","c6-6":"mqtt","c6-7":"choose-net","c6-8":"security"};
+ "c6-1":"net-sizes","c6-2":"net-types","c6-3":"switching","c6-4":"technologies","c6-5":"net-devices","c6-6":"mqtt","c6-7":"choose-net","c6-8":"security",
+ "c7-1":"data-models","c7-2":"batch","c7-3":"stream","c7-4":"realtime","c8-1":"finals-computing","c8-2":"finals-computing",
+ "c9-2":"mqtt-parts","c9-3":"qos","c9-4":"mqtt-proscons","c9-5":"coap","c10-2":"preprocessing","c10-3":"storage"};
 const WHERE={
  "c1-2":"Any question that says “explain how an IoT system works”: use the four steps with one example.",
  "c2-1":"A question asking for “any five characteristics”: pick the five you can explain with an example.",
@@ -174,7 +176,7 @@ function scDetail(){
   $$(".sc-side [data-t]").forEach(c=>c.onclick=()=>go("c"+scChapOf(c.dataset.t),c.dataset.t));
   scBodyRender(s);
 }
-const scChapOf=tid=>tid.match(/^c(\d)/)[1];
+const scChapOf=tid=>tid.match(/^c(\d+)/)[1];
 function scBodyRender(s){scMode==="guided"?scGuided(s):scExamSetup(s)}
 
 /* ---------- guided practice: five thinking stages, then questions ---------- */

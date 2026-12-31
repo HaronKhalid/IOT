@@ -9,10 +9,12 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[
 
 /* ---------- chapter + page info ---------- */
 const CHAPTERS=[
-  ["c1","Introduction and fundamentals"],["c2","Characteristics and components"],["c3","Frameworks and IoT devices"],["c4","IoT architecture: 3, 4 and 5 layers"],["c5","Computing models and SaaS"],["c6","Networking in IoT"]];
+  ["c1","Introduction and fundamentals"],["c2","Characteristics and components"],["c3","Frameworks and IoT devices"],["c4","IoT architecture: 3, 4 and 5 layers"],["c5","Computing models and SaaS"],["c6","Networking in IoT"],
+  ["c7","IoT data processing models"],["c8","Cloud, fog and edge computing"],["c9","Application layer protocols: MQTT and CoAP"],["c10","Data preprocessing and storage"]];
+const MIDS_COUNT=6; /* topics after this one are the finals additions */
 const NAV=[["home","🏠","Home"],["learn","📚","Learn"],["labs","🔬","Labs"],["scenarios","🧩","Scenarios"],["quiz","✍️","Quiz"],["revise","🃏","Revise"]];
 const PAGE_IDS=["home","labs","scenarios","quiz","cards","sheet",...CHAPTERS.map(c=>c[0])];
-const isChap=id=>/^c\d$/.test(id);
+const isChap=id=>/^c\d+$/.test(id);
 
 /* ---------- navigation ---------- */
 function buildNav(){
@@ -115,9 +117,11 @@ function progress(){
   if(typeof renderHomeScenarios==="function")renderHomeScenarios();
 }
 function buildHome(per,d,total){
-  $("#chapCards").innerHTML=CHAPTERS.map(([c,name],i)=>{
+  const card=([c,name],i)=>{
     const p=per[c]||[0,0],pc=p[1]?Math.round(p[0]/p[1]*100):0;
-    return `<button class="chap-card" data-go="${c}"><div class="n">Topic ${i+1}</div><div class="t">${name}</div><div class="meter"><i style="width:${pc}%"></i></div><div class="s">${p[0]} of ${p[1]} topics learned</div></button>`}).join("");
+    return `<button class="chap-card" data-go="${c}"><div class="n">Topic ${i+1}</div><div class="t">${name}</div><div class="meter"><i style="width:${pc}%"></i></div><div class="s">${p[0]} of ${p[1]} topics learned</div></button>`};
+  const all=CHAPTERS.map(card);
+  $("#chapCards").innerHTML=`<h3>🎯 Finals topics (new)</h3><div class="chap-grid">${all.slice(MIDS_COUNT).join("")}</div><h3>📘 Mids topics (also in the finals)</h3><div class="chap-grid">${all.slice(0,MIDS_COUNT).join("")}</div>`;
   $$("#chapCards .chap-card").forEach(b=>b.onclick=()=>go(b.dataset.go));
   /* continue button: first topic not yet learned */
   const next=$$(".topic[data-id]").find(t=>!done[t.dataset.id]);

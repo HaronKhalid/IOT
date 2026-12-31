@@ -2,13 +2,19 @@
 
 Exam-prep study site for **Internet of Things**: easy notes with headings and diagrams, Urdu summaries, **8 interactive labs**, scenarios, a quiz and flashcards. Plain HTML, CSS and JavaScript: no build step, no backend, works on GitHub Pages.
 
-## Topics (36 lessons)
+## Topics (50 lessons)
+The finals cover the mids topics (1 to 6) and the finals topics (7 to 10).
+
 1. **Introduction and fundamentals:** what IoT is, Sense → Connect → Process → Act, fundamentals, the ecosystem, applications, advantages and challenges
 2. **Characteristics and components:** characteristics, components, sensor vs actuator, microcontroller, PEAS
 3. **Frameworks and IoT devices:** frameworks and platforms, device types, Arduino / ESP32 / Raspberry Pi / micro:bit, a full mini project
 4. **IoT architecture:** 3-layer, 4-layer and 5-layer models, comparison, three-tier model, tracing an example
 5. **Computing models and SaaS:** cloud, edge, fog, mist, comparison, SaaS, PaaS, IaaS
 6. **Networking:** PAN to WAN, switching, IoT technologies, Wi-Fi security, network devices, protocols and MQTT, choosing a network, security
+7. **IoT data processing models (finals):** batch, stream, real-time
+8. **Cloud, fog and edge (finals):** definitions and differences
+9. **Application layer protocols (finals):** MQTT, QoS, CoAP
+10. **Data preprocessing and storage (finals):** cleaning, filtering, aggregation, transformation
 
 ## Interactive labs
 - **Sense → Act simulator:** smart AC, irrigation, street light, health monitor; break the network, move the decision between cloud and edge
@@ -21,8 +27,8 @@ Exam-prep study site for **Internet of Things**: easy notes with headings and di
 - **Device zoo:** explore 13 real IoT devices and match sensors to applications
 
 ## Practice and revise
-- **33 scenarios** with guided mode (hints) and exam mode (timer)
-- **Quiz:** 145 questions; quick, scenario, mixed, topic practice and a 30-question mock exam
+- **38 scenarios** with guided mode (hints) and exam mode (timer)
+- **Quiz:** 166 questions; quick, scenario, mixed, topic practice and a 30-question mock exam
 - **Flashcards**, a searchable glossary (100+ terms) and a one-page cheat sheet
 - **A− / A+** text size, light and dark mode, phone-friendly layout
 - Progress is saved in the browser only (it does not sync across devices)

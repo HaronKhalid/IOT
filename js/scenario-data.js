@@ -1,6 +1,7 @@
 /* Scenario content (data only). The UI lives in scenarios.js.
    "chapter" = topic number: 1 Introduction and fundamentals, 2 Characteristics and components, 3 Frameworks and IoT devices,
-   4 IoT architecture (3, 4, 5 layers), 5 Computing models and SaaS, 6 Networking.
+   4 IoT architecture (3, 4, 5 layers), 5 Computing models and SaaS, 6 Networking,
+   finals: 7 Data processing models, 8 Cloud/fog/edge, 9 MQTT and CoAP, 10 Preprocessing and storage.
    Question types: single, multi (select all, partial credit), match (classify items), number, written (self-assessed).
    All situations are invented examples that apply the concepts in the notes. */
 const qSingle=(prompt,options,a,explain)=>({type:"single",prompt,options,answer:[a],explain,marks:1});
@@ -353,7 +354,58 @@ const SCENARIOS=[
   qMatch("Which security idea?",["Authentication","Authorisation","Encryption"],[["Check that the user is who they claim to be",0],["Decide what the user may do",1],["Scramble data so others cannot read it",2]],"Core security concepts."),
   qSingle("Wi-Fi security from oldest to newest:",["WEP → WPA → WPA2 → WPA3","WPA3 → WPA2 → WPA → WEP","WPA → WEP → WPA3 → WPA2","WEP → WPA3 → WPA → WPA2"],0,"WEP is broken; WPA3 is newest."),
   qSingle("The Wi-Fi standard is:",["IEEE 802.11","IEEE 802.3","IEEE 754","IEEE 1394"],0,"802.11 is Wi-Fi.")],
- solution:sol(["Camera taken over."],["IoT security; Wi-Fi standards."],["Default credentials + WEP + no updates."],["Change password, update, WPA3."],"Security must be built in from the start.",["Leaving default passwords."])}
+ solution:sol(["Camera taken over."],["IoT security; Wi-Fi standards."],["Default credentials + WEP + no updates."],["Change password, update, WPA3."],"Security must be built in from the start.",["Leaving default passwords."])},
+
+/* ============ FINALS: topics 7 to 10 ============ */
+{id:"c7-three-jobs",title:"Three jobs in one hospital",chapter:7,category:"choose",difficulty:"medium",minutes:8,
+ tags:["data-models","batch","stream","realtime"],related:["c7-2","c7-3","c7-4"],
+ description:"A hospital has three jobs. A monthly report summarises all room temperatures. A wearable watches each patient's heart rate all the time and raises an alert. A machine must cut off a drug pump within milliseconds if it detects a dangerous fault.",
+ hint:"Ask: can it wait, does it keep arriving, or must it act now?",
+ questions:[
+  qMatch("Which processing model fits each job?",["Batch","Stream","Real-time"],[["Monthly room-temperature report",0],["Continuous heart-rate monitoring",1],["Cutting off the pump within milliseconds",2]],"Can wait: batch. Keeps arriving: stream. Must act now: real-time."),
+  qSingle("Which job can accept the highest latency?",["The monthly report","The heart-rate alert","The pump cut-off","None of them"],0,"A report can be produced later."),
+  qWritten("Explain the difference between batch, stream and real-time processing with these examples.","Batch collects data and processes it together later (monthly report; high latency). Stream processes data continuously as it arrives (heart-rate monitoring; low latency). Real-time must act within a strict millisecond deadline (pump cut-off).")],
+ solution:sol(["Choose a processing model per job."],["Batch, stream, real-time."],["Report waits; heart rate flows; pump cannot wait."],["Match the model to the deadline."],"The deadline decides the model.",["Using batch for something urgent."])},
+
+{id:"c8-city",title:"A smart city with cameras and signals",chapter:8,category:"apply",difficulty:"medium",minutes:7,
+ tags:["finals-computing"],related:["c8-1","c8-2"],
+ description:"A city's cameras detect number plates inside the camera. A local server coordinates the traffic signals of one area. A year of traffic history is stored on remote servers for planning.",
+ hint:"Where is each job done: device, local server, or remote servers?",
+ questions:[
+  qMatch("Which computing model is each?",["Edge","Fog","Cloud"],[["Number plate detected inside the camera",0],["Local server coordinating the signals",1],["A year of history on remote servers",2]],"Device = edge, local server = fog, remote servers = cloud."),
+  qSingle("Which is the fastest to respond?",["Edge","Fog","Cloud","All the same"],0,"Edge has the lowest delay."),
+  qSingle("Which has the most storage and processing power?",["Cloud","Edge","Fog","Sensor"],0,"Cloud is the most powerful.")],
+ solution:sol(["Place each job."],["Cloud, fog, edge."],["Camera = edge; area server = fog; history = cloud."],["Keep urgent work local."],"Closer is faster; farther is bigger.",["Calling every server the cloud."])},
+
+{id:"c9-mqtt-home",title:"Messages in Sara's smart home",chapter:9,category:"apply",difficulty:"medium",minutes:9,
+ tags:["mqtt-parts","qos","mqtt-proscons"],related:["c9-2","c9-3","c9-4"],
+ description:"In Sara's home, a temperature sensor sends readings every few seconds to a central server, and Sara's phone app receives them. A smoke alarm message must arrive, and a repeat is harmless. A door-payment command must be delivered exactly one time.",
+ hint:"Name the three MQTT parts, then match the guarantee to each message.",
+ questions:[
+  qMatch("Which MQTT component is each?",["Publisher","Broker","Subscriber"],[["Temperature sensor",0],["Central server",1],["Sara's phone app",2]],"Publisher sends, broker delivers, subscriber receives."),
+  qMatch("Which QoS level suits each message?",["QoS 0","QoS 1","QoS 2"],[["Frequent temperature reading; losing one is fine",0],["Smoke alarm; must arrive, a repeat is harmless",1],["Payment command; exactly one time",2]],"0 at most once, 1 at least once, 2 exactly once."),
+  qSingle("What happens if the broker fails?",["Messages are no longer delivered","The sensor sends directly to the phone","Delivery becomes faster","Nothing changes"],0,"The broker is a single point of failure.")],
+ solution:sol(["Use MQTT in a home."],["Components; QoS; limitations."],["Sensor publishes; broker delivers; phone subscribes."],["Pick QoS by how important the message is."],"Higher QoS is safer but slower.",["Thinking publisher and subscriber talk directly."])},
+
+{id:"c9-coap-bulb",title:"Turning on the bulb with CoAP",chapter:9,category:"diagnose",difficulty:"easy",minutes:5,
+ tags:["coap"],related:["c9-5"],
+ description:"A mobile app sends a request straight to a smart bulb asking it to turn ON. The bulb replies that it is done. No central server sits in between.",
+ hint:"Request and response, or publish and subscribe?",
+ questions:[
+  qSingle("Which protocol and model is this?",["CoAP, client / server","MQTT, publish / subscribe","HTTPS, batch","Zigbee, circuit switching"],0,"A direct request and response without a broker is CoAP."),
+  qMatch("Who is who?",["Client","Server"],[["The mobile app sending the request",0],["The smart bulb answering",1]],"The client requests; the server responds."),
+  qSingle("CoAP uses which transport protocol?",["UDP","TCP","SMTP","FTP"],0,"CoAP works on UDP.")],
+ solution:sol(["Control a bulb directly."],["CoAP; client-server."],["App requests, bulb responds."],["Use CoAP for light request/response work."],"CoAP needs no broker.",["Adding a broker to CoAP."])},
+
+{id:"c10-greenhouse",title:"Messy readings from the greenhouse",chapter:10,category:"apply",difficulty:"medium",minutes:8,
+ tags:["preprocessing","storage"],related:["c10-2","c10-3"],
+ description:"A greenhouse sensor log has repeated rows, empty values and random spikes. The team wants one average per hour, saved in a fixed format in a database.",
+ hint:"Clean, filter, aggregate, transform.",
+ questions:[
+  qMatch("Which preprocessing step is each?",["Cleaning","Filtering","Aggregation","Transformation"],[["Remove repeated and empty rows",0],["Smooth out random noise",1],["Turn 60 readings into one hourly average",2],["Convert to the required format",3]],"C-F-A-T: clean, filter, aggregate, transform."),
+  qSingle("Which database is designed for timestamped readings?",["InfluxDB","MQTT","CoAP","Wi-Fi"],0,"InfluxDB is a time-series database."),
+  qSingle("Why preprocess before storing and analysing?",["So wrong or noisy values do not spoil the results","To make the sensor bigger","To remove all the data","To replace the network"],0,"Clean data gives trustworthy analysis.")],
+ solution:sol(["Prepare messy sensor data."],["Preprocessing steps; storage."],["Clean, filter, average per hour, convert, store."],["Store only prepared data."],"Good analysis needs good data.",["Averaging before removing wrong values."])}
 ];
 
 /* finalise: stable question ids, published flag */
